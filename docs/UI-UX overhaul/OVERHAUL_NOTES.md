@@ -12,7 +12,11 @@
 > copied into the repo as `docs/UI-UX overhaul/MOCKUP_BRIEFS.md` so any chat can read them. Do not put keys,
 > tokens or passwords in this file or anywhere in the repo (the repository is public).
 
-> **STATUS: IN PROGRESS, ON PAUSE (since 2026-10-23, the student's choice).** Sprint 3 starts with Lab 10
+> **STATUS (2026-11-27): RESUMING in a new chat, after the final deadline. Read section 12 FIRST.** It says
+> what changed in the site and the rules since the pause, and what comes next. Sections 1 to 11 are the history
+> of Weeks 8 and 9; where they conflict with section 12, section 12 wins.
+>
+> **OLD STATUS (2026-10-23, history): IN PROGRESS, ON PAUSE (the student's choice).** Sprint 3 starts with Lab 10
 > "The Gate" (every new entry waits for review), which takes priority. The overhaul was the student's own idea at
 > the end of Sprint 2, outside the Sprint 2 scope, and it is still important; it resumes when the student says so.
 > **Do not touch styling, colours, fonts or images while it is paused** unless the student asks.
@@ -356,3 +360,70 @@ is NOT on `main` until the student merges again.
 - Colour and font rules: never a raw hex or font name in a component; use the variables in `app/globals.css`
   (`--bg`, `--surface`, `--text`, `--accent`, `--button`, `--font-heading`, `--font-body`, `--scrim`, ...).
 - Windows git warnings about LF/CRLF are harmless.
+
+## 12. Resuming in the final sprint (written 2026-11-27): READ THIS FIRST
+
+**Context.** The final capstone was submitted 2026-11-22, except the demo video (a recording problem; the student sent the instructor an attempt with no audio, and the instructor said he would see what he can do). After the deadline the student did the real entry data (`docs/final sprint/CHANGES13_RealEntryData.md`) and the home-page fixes (`docs/final sprint/CHANGES13_HomepageFixes.md`). Now the student wants the overhaul back, with the time left. The Q&A is on **Dec 4**. The live handoff for everything else is `docs/FINAL_SPRINT_NOTES.md`.
+
+**Git (2026-11-27):** on `experiment`, clean. It is **3 commits ahead of `main`** (the real entry data, the home-page fixes, a handoff). **The student has not merged yet,** so the live site still shows the old title and layout. Vercel deploys `main`.
+- Advice given: merge these first, so the finished content goes live and the overhaul's experiments stay separate. Not done; the student's call.
+
+### What changed since the pause (2026-10-23); check these pages before restyling them
+- **Rules (AGENTS.md "Final sprint amendment", 2026-11-19), which REPLACE sections 6 and 7b on these points:**
+  - External libraries are now allowed, kept minimal. Propose ONE at a time (its name, what it is for, why plain CSS is not enough) and get the student's OK. Editing `package.json` for an approved one is fine.
+  - A CSS or component library is allowed only if the student approves it. Plain React and CSS stay the default.
+  - So Motion, React Bits pieces and similar are possible now, if proposed and approved.
+  - The 80-line component limit is gone. One component per file stays.
+  - Gemini may draft Khmer; the student corrects it.
+  - Still: no secrets, scoped diffs, a plan first, the student commits, no `next build` while their dev server runs (check port 3000).
+- **The language switch (EN + ខ្មែរ default / EN / ខ្មែរ):** `components/LangSwitch.js` is in the header.
+  - **Every new piece of interface text must go into the string list:** add it as a line in `../Week13/Language_Toggle_Files/gen_strings.js` (`all.XX = { en, km }`), then re-run the script. The command is in FINAL_SPRINT_NOTES "Generator script".
+  - Never hand-edit `utils/strings.js`.
+  - The Khmer for new strings comes from the student or a Gemini draft they correct.
+  - Pages get `lang` as a prop. A restyle must keep working in all three modes; Khmer gets no letter spacing and taller headings (`app/globals.css`).
+- **The home page (2026-11-26/27):**
+  - The title is now "Khmer Archive - Mooncake Collection".
+  - CURATED BY, CITY and SOURCE are now ONE box (`app/page.js`). P4b's old "three info cards in a row" is DONE in another form; leave it unless the student asks.
+- **New since Week 8:**
+  - /review (the reviewers' queue, `ReviewQueue.js`, `ReviewEntryCard.js`, `ReviewButtons.js`), /my-entries (`MyEntryRow.js`, `StatusBadge.js`), `TakeDownButton.js` on the entry page, `EntrySentNotice.js`, `BilingualNotice.js`, the CONTRIBUTED BY line on cards, and an edit warning.
+  - Restyling has to cover these too, in all three language modes.
+- **The entries' content is final for now** (new descriptions; sweetness on six, none on the three Peah). Restyle how they look, never what they say.
+
+### The overhaul has TWO parts (the student, 2026-11-27)
+- **Part 1, NOW (this chat): finish the continuation from Week 8.** Section 11 "Next, in order", updated:
+  1. **P4b structure:**
+     - a one-row header with a gold hairline (it must also fit `LangSwitch` now);
+     - a wider page (about 1080 px; the entry and form pages stay narrow for reading);
+     - a gold lattice strip drawn in SVG;
+     - `mooncake.jpg` in an arch frame inside "What is a mooncake?".
+     - The "three info cards in a row" item is DONE in another form: they are one box now.
+  2. **P4c cards and entry page:** a responsive card grid, arch photo frames, a gold hairline and hover lift, a moon-phase divider between the English and Khmer text, a mooncake emblem for "IMAGE PENDING".
+  3. **P4d forms and auth:** framed panels, a gold focus glow, a branded 404, and the slim banners on Browse (`hero_A_1.png`) and Contribute (`hero_A_2.png`) from `../Week8/Gemini_images_from_antigravity/Brief 1/`. Confirm that assignment with the student first.
+  4. **The background that "gets dimmer and plain as you scroll"**, and P5 motion (mist, twinkle, scroll fade-ins, hover glows).
+     - **Only the problem is the student's** (their feedback, 2026-10-20). The fixes listed and "P5 motion" were the AI's proposals, never chosen.
+     - Present them as options; the student may keep it simple or drop the motion.
+  5. **The pages added since Week 8** get the same look: /review, /my-entries, the status badges, the notices, the take-down button.
+  6. **P6** phone and contrast pass, **P7** docs, then a merge to `main` when the student is happy.
+- **Part 2, LATER: the student's wish list and their Week 12 design prompt**, in `OVERHAUL_NOTES_2.md` (this folder). It covers the gate image, the Chinese zodiacs, the "about this website" page with the spinning galaxy, the river-moon 2.5D parallax background, the entry card with the moon, more images, and the "what would a great designer do" question.
+  - **It is PARKED: do not start it, answer the prompt or pull its items into Part 1** unless the student says so. The student does not want to be overloaded now.
+- The moodboard (`../Week8/UX_UI_Overhaul/inspiration/`, 10 images) can be used in either part.
+
+### Suggested start for the new chat (agree it with the student first)
+1. Remind the student of the urgent items (FINAL_SPRINT_NOTES "REMIND THE STUDENT").
+2. Orient. Look at the local site yourself (headless Edge, section 11 "Facts", only on a throwaway port and never while port 3000 is up).
+3. Confirm Part 1's order with the student (the list above), then take the first step. Each step: a short plan, small changes, tested in all three language modes and at 390 px, then the student commits.
+
+**Changelogs for the resumed overhaul:** in this folder, as `CHANGES13_<Name>.md` (the final sprint numbers by week; Week 14 = 13). **Write them directly, without previewing** (the student's preference since 2026-11-26). Keep this file's section 12 up to date as the living note.
+
+### Opening message for the new chat
+```
+Resuming the UI/UX overhaul of my Khmer Living Archive (paused since 2026-10-23), after the final deadline.
+Read, in this order: AGENTS.md (its last section, the final-sprint amendment, is the current rule), then
+docs/UI-UX overhaul/OVERHAUL_NOTES.md section 12 FIRST (then section 11 for where Week 8 stopped), then the top of
+docs/FINAL_SPRINT_NOTES.md ("REMIND THE STUDENT"). Check `git status` and `git log --oneline -5`.
+Working agreement: short plan first, small steps, I commit myself, never `next build` while my dev server runs,
+libraries only one at a time and with my OK, every new interface string goes through gen_strings.js (Khmer from me
+or a Gemini draft I correct), Khmer text is never altered, write changelogs directly. I direct the look, you cook it.
+This chat is Part 1 only: finishing the Week 8 continuation. Part 2 (my wish list, OVERHAUL_NOTES_2.md) is parked.
+Start by reminding me of anything urgent, then let's confirm the Part 1 order.
+```

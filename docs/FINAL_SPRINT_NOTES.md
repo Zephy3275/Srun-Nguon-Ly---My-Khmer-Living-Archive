@@ -12,6 +12,23 @@
 > - `docs/final sprint/CHANGES13_HomepageFixes.md`: after the deadline, the new title, caption and source (EN + Gemini Khmer), and the three home-page boxes merged into one.
 > - Also: `README.md` (eight sections, a living document) and `docs/database.md` (the live database's definitions).
 
+## REMIND THE STUDENT (asked for 2026-11-28, Saturday): say these at the start of the next chat
+
+The student asked to be reminded "tomorrow" (2026-11-27) about the urgent items. List them briefly, then carry on with what the chat is for (the UX/UI overhaul):
+1. **Show Your Archive discussion (10 points): two replies to classmates are due Sun 2026-11-29.** The student's own post needs the demo video link. Ask whether the post went up and whether the replies are done.
+2. **The demo video:** the student sent the instructor an attempt with no audio. The instructor (back Fri 2026-11-27) said he would see what he can do. Ask if there is news, and whether to re-record (script: `../Week13/VideoDemo_Script.md`).
+3. **Merge `experiment` into `main` and push:** it is 3 commits ahead (the entry data, the home-page fixes, a handoff), so the live site still shows the old title and layout. Then **take down "Lab11 part 4"** (reviewer, its page, RETURN). README section 8 still says NOT YET for it.
+4. **Q&A prep for Dec 4** (the student wants it after the weekend items): where published-only is enforced, what a policy does, what they changed in an AI-assisted commit.
+
+**Optional, the student's "maybe at the weekend" list (do not push):** the Ingredients field, saltiness, CONTRIBUTED BY and source in Khmer on the entry cards.
+
+## UX/UI chat: start here (written 2026-11-27)
+
+The student is resuming the UI/UX overhaul (paused since 2026-10-23) in a new chat. **Its handoff is `docs/UI-UX overhaul/OVERHAUL_NOTES.md` section 12**: what changed since the pause, the new library rule, the string rule, the student's wish list and the opening message. Changelogs go in `docs/UI-UX overhaul/CHANGES13_<Name>.md`.
+- **Two parts (the student, 2026-11-27):**
+  - **Part 1, now:** finish the Week 8 continuation (`OVERHAUL_NOTES.md` section 12).
+  - **Part 2, parked:** the student's wish list and their Week 12 design prompt, saved word for word and not answered (`docs/UI-UX overhaul/OVERHAUL_NOTES_2.md`). Do not start it until the student says so.
+
 ## AFTER THE DEADLINE (updated 2026-11-23, 00:15)
 
 - **Submitted on time (student):** the capstone (live URL, repo, reflection) and the Week 13 process log. The last commit before the deadline is `a192b50` (22:45, take-down button), on `main` = `experiment`, live.
@@ -319,6 +336,8 @@ The README is due tonight (Sun 2026-11-22, 11:59 PM). An untouched README scores
 - **After the README:** the reflection, then the last stretch (see "Order of work").
 
 ## Opening message for a new chat
+
+**For the UX/UI chat (2026-11-27), use the opening message at the end of `docs/UI-UX overhaul/OVERHAUL_NOTES.md` section 12.** The block below is the old one from the real-entry-data chat (history).
 
 ```
 Khmer Living Archive, after the final deadline (submitted 2026-11-22 except the demo video; Water Festival break now;
