@@ -1,5 +1,6 @@
 import BackLink from "../../../components/BackLink.js";
 import EntryOwnerActions from "../../../components/EntryOwnerActions.js";
+import MoonPhases from "../../../components/MoonPhases.js";
 import TakeDownButton from "../../../components/TakeDownButton.js";
 import { createClient } from "../../../utils/supabase/server.js";
 import { getLang } from "../../../utils/lang.js";
@@ -32,11 +33,22 @@ const styles = {
     color: "var(--muted)",
     margin: "0 0 20px",
   },
+  // The photo in a double gold frame: an outer thin gold line, a small gap,
+  // then a gold line on the photo itself, with a soft gold glow. Not an arch
+  // like the cards: this photo is wide, and an arch would cut most of it away.
+  frame: {
+    padding: 5,
+    border: "1px solid var(--gold-line)",
+    borderRadius: 14,
+    boxShadow: "0 0 40px -12px var(--gold-line)",
+  },
   image: {
     width: "100%",
     maxHeight: 420,
     objectFit: "cover",
     borderRadius: 10,
+    border: "1px solid var(--gold-line)",
+    boxSizing: "border-box",
     display: "block",
   },
   description: {
@@ -46,13 +58,13 @@ const styles = {
     marginTop: 24,
     whiteSpace: "pre-wrap", // keep the contributor's line breaks and blank lines
   },
+  // The Khmer description under the English one ("both" mode). The moon-phase
+  // divider above it replaced a plain border line.
   descriptionKhmer: {
     fontSize: 16,
     color: "var(--muted-dim)",
     lineHeight: 1.8,
-    marginTop: 12,
-    borderTop: "1px solid var(--border)",
-    paddingTop: 12,
+    margin: 0,
     whiteSpace: "pre-wrap",
   },
 };
@@ -137,7 +149,9 @@ export default async function EntryPage({ params }) {
       )}
       {levels.length > 0 && <p style={styles.label}>{levels.join(" · ")}</p>}
       {entry.image && (
-        <img src={entry.image} alt={title} style={styles.image} />
+        <div style={styles.frame}>
+          <img src={entry.image} alt={title} style={styles.image} />
+        </div>
       )}
       {description && (
         <p
@@ -148,7 +162,10 @@ export default async function EntryPage({ params }) {
         </p>
       )}
       {lang === "both" && entry.descriptionKhmer && (
-        <p lang="km" style={styles.descriptionKhmer}>{entry.descriptionKhmer}</p>
+        <>
+          <MoonPhases />
+          <p lang="km" style={styles.descriptionKhmer}>{entry.descriptionKhmer}</p>
+        </>
       )}
       {canTakeDown && <TakeDownButton id={entry.id} lang={lang} />}
     </main>

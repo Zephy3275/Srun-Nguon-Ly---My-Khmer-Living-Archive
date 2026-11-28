@@ -68,12 +68,26 @@ removed.
 
 ## Brief 2 — Mooncake emblem (empty states, 404 page, footer)
 
-> A small circular emblem, 512 x 512 pixels, in the style of a carved wooden mooncake mould seen from
-> above: a round floral rosette with concentric petal patterns and a scalloped outer edge. Drawn as clean
-> fine gold line art (#F2C65F) on a flat solid midnight-blue (#07122B) background, centred, with generous
-> empty space around it. No text, no letters, no characters, no shadows, no 3D, no photo.
+**Refined 2026-11-28 for P4c** (the "IMAGE PENDING" spot on cards; later the 404 page and the review card).
+Run it in a NEW Antigravity chat, with only `Week8/Gemini_images_from_antigravity` open. Save to `Brief 2/`.
 
-What I will do: turn the flat blue background into transparency, crop and compress to a few KB.
+> Generate images with your image tool and save them in this folder, inside a new subfolder named "Brief 2".
+> Do not run git or any terminal commands, and do not open any other folder.
+>
+> Make 3 versions, saved as emblem_1.png, emblem_2.png and emblem_3.png.
+>
+> A circular emblem, 1024 x 1024 pixels, in the style of the pressed top of a traditional mooncake mould
+> seen from directly above: a round floral rosette in the centre, rings of petals around it, and a scalloped
+> (wavy) outer edge, perfectly symmetrical and centred. Drawn as clean gold line art (#F2C65F) only, with
+> lines bold enough to stay clear when the emblem is shown small (about 80 pixels wide). The background is
+> one perfectly flat, solid colour, midnight blue #07122B, with no gradient, no vignette, no texture and no
+> glow, and generous empty space around the emblem. For the carved floral feeling only, look at the top of
+> the mooncake in mooncake.jpg in this folder; do not copy the photo, its colours or its lighting.
+> No text, no letters, no Chinese characters, no numbers, no seal, no logo, no shadows, no 3D, no photo
+> style. Calm, elegant, premium.
+
+What I will do: turn the flat blue background into transparency, crop, size it (about 160 px for 2x
+screens) and compress it to a few KB.
 
 ## Brief 3 (optional) — Cloud-scroll corner ornament
 

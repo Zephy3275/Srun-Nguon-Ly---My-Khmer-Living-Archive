@@ -372,7 +372,10 @@ is NOT on `main` until the student merges again.
 
 **PROGRESS (Part 1):**
 - **P4b DONE: built 2026-11-28, student-tested 2026-11-29 (PASSED: localhost and phone width in DevTools, no errors).** It has the full-width one-row header with a gold hairline, home and /browse at 1080px, a CSS-grid card list (brought forward from P4c), the `LatticeStrip` key-fret band (above the entries and the footer), and `mooncake.jpg` in a moon-gate arch in "What is a mooncake?" (`public/about-mooncake.webp`, 48 KB). Details are in `CHANGES13.5_P4bStructure.md`.
-- Next: P4c (arch photo frames on the cards, hover lift, the moon-phase divider on the entry page, and the "IMAGE PENDING" emblem, which may need Gemini Brief 2).
+- **P4c PLANNED 2026-11-29.** Card photos in an inset moon-gate arch (photo area about 240px), a hover lift with a gold border (a `globals.css` class; no lift with reduced motion), the moon-phase divider between the English and Khmer descriptions on the entry page (both mode only), a double gold frame on the entry photo (not an arch), and the "IMAGE PENDING" emblem. The take-down box and EDIT/DELETE are left for step 5.
+  - **Emblem:** the student first chose Gemini (Brief 2, refined in `GEMINI_BRIEFS.md`, run in a new Antigravity chat; the quota allowed 2 images, in `Week8/Gemini_images_from_antigravity/Brief 2/`). The student did not like them, so the AI drew it in SVG (`components/MooncakeEmblem.js`). The student may swap it later.
+- **P4c DONE: built and student-tested 2026-11-29 (PASSED).** The SVG emblem is kept as it is (the student's decision). Details are in `CHANGES13.5_P4cCardsEntry.md`.
+- Next: P4d (forms and auth: framed panels, a gold focus glow, a branded 404, and the Browse and Contribute banners from `hero_A_1` and `hero_A_2`; confirm that assignment with the student first).
 
 ### What changed since the pause (2026-10-23); check these pages before restyling them
 - **Rules (AGENTS.md "Final sprint amendment", 2026-11-19), which REPLACE sections 6 and 7b on these points:**

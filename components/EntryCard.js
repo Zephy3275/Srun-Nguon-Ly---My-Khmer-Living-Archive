@@ -1,4 +1,5 @@
 import Link from "next/link";
+import MooncakeEmblem from "./MooncakeEmblem.js";
 import { entryText, isKhmerText, t } from "../utils/strings.js";
 
 // Cut a paragraph off after 3 lines and end it with "…". Used for both the
@@ -16,29 +17,45 @@ const styles = {
     textDecoration: "none",
     color: "inherit",
   },
+  // The border, background and hover (lift + gold border) are the
+  // .entry-card class in globals.css: a hover cannot be an inline style, and an
+  // inline border would beat the hover's border colour.
   card: {
-    backgroundColor: "var(--surface)",
-    border: "1px solid var(--border)",
     borderRadius: 10,
     overflow: "hidden",
     height: "100%",
   },
+  // The photo sits in a moon-gate arch: a gap inside the card, a thin gold
+  // line, and a rounded top. The top is an ELLIPSE (50% of the width across,
+  // 34% of the height down), a flatter arch than a half circle, so a wide
+  // photo keeps more of its top corners.
+  archGap: { padding: "10px 10px 0" },
+  arch: {
+    padding: 4,
+    border: "1px solid var(--gold-line)",
+    borderRadius: "50% 50% 8px 8px / 34% 34% 8px 8px",
+  },
   image: {
     width: "100%",
-    height: 200,
+    height: 230,
     objectFit: "cover",
     display: "block",
+    borderRadius: "50% 50% 5px 5px / 34% 34% 5px 5px",
   },
+  // No photo yet: the mooncake-mould emblem and "IMAGE PENDING" in the arch.
   imageFallback: {
-    width: "100%",
-    height: 200,
+    height: 230,
     display: "flex",
+    flexDirection: "column",
     alignItems: "center",
     justifyContent: "center",
+    gap: 14,
     fontFamily: "var(--font-label)",
     fontSize: 12,
+    letterSpacing: 1,
     color: "var(--faint)",
     backgroundColor: "var(--bg)",
+    borderRadius: "50% 50% 5px 5px / 34% 34% 5px 5px",
   },
   body: { padding: 16 },
   label: {
@@ -99,13 +116,20 @@ export default function EntryCard({
   const shownTitle = entryText(lang, title, titleKhmer);
   const shownDescription = entryText(lang, description, descriptionKhmer);
   return (
-    <Link href={`/entries/${id}`} style={styles.link}>
-      <div style={styles.card}>
-        {image ? (
-          <img src={image} alt={shownTitle} style={styles.image} />
-        ) : (
-          <div style={styles.imageFallback}>{t(lang, "P5")}</div>
-        )}
+    <Link href={`/entries/${id}`} style={styles.link} className="entry-card-link">
+      <div style={styles.card} className="entry-card">
+        <div style={styles.archGap}>
+          <div style={styles.arch}>
+            {image ? (
+              <img src={image} alt={shownTitle} style={styles.image} />
+            ) : (
+              <div style={styles.imageFallback}>
+                <MooncakeEmblem size={76} />
+                {t(lang, "P5")}
+              </div>
+            )}
+          </div>
+        </div>
         <div style={styles.body}>
           <p style={styles.label}>{t(lang, "P6")}: {source}</p>
           {contributor && (
