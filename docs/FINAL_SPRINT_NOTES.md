@@ -12,9 +12,16 @@
 > - `docs/final sprint/CHANGES13_HomepageFixes.md`: after the deadline, the new title, caption and source (EN + Gemini Khmer), and the three home-page boxes merged into one.
 > - Also: `README.md` (eight sections, a living document) and `docs/database.md` (the live database's definitions).
 
-## REMIND THE STUDENT (asked for 2026-11-28, Saturday): say these at the start of the next chat
+## REMIND THE STUDENT (asked for 2026-11-28, Saturday): DELIVERED 2026-11-28
 
-The student asked to be reminded "tomorrow" (2026-11-27) about the urgent items. List them briefly, then carry on with what the chat is for (the UX/UI overhaul):
+**The student's answers (2026-11-28):**
+- Show Your Archive: the student's own post is up. **The two replies are now due Thu Dec 4** (a new date from the instructor).
+- Video: the student met the instructor on Fri 2026-11-27. **The student may resubmit the video once the recording problem is fixed.** No new date was given.
+- Q&A prep: later, after the UX/UI work.
+- The merge to `main`: **the student will merge after the UX/UI continuation (Part 1) is finished**, not before. `experiment` is 4 commits ahead of `main`. Don't raise it again until Part 1 is done. The "Lab11 part 4" take-down is still open.
+- The UX/UI work follows `docs/UI-UX overhaul/OVERHAUL_NOTES.md` (section 12 first) and `OVERHAUL_NOTES_2.md`. Those two are the living context for it.
+
+The list as first written:
 1. **Show Your Archive discussion (10 points): two replies to classmates are due Sun 2026-11-29.** The student's own post needs the demo video link. Ask whether the post went up and whether the replies are done.
 2. **The demo video:** the student sent the instructor an attempt with no audio. The instructor (back Fri 2026-11-27) said he would see what he can do. Ask if there is news, and whether to re-record (script: `../Week13/VideoDemo_Script.md`).
 3. **Merge `experiment` into `main` and push:** it is 3 commits ahead (the entry data, the home-page fixes, a handoff), so the live site still shows the old title and layout. Then **take down "Lab11 part 4"** (reviewer, its page, RETURN). README section 8 still says NOT YET for it.
@@ -24,10 +31,11 @@ The student asked to be reminded "tomorrow" (2026-11-27) about the urgent items.
 
 ## UX/UI chat: start here (written 2026-11-27)
 
-The student is resuming the UI/UX overhaul (paused since 2026-10-23) in a new chat. **Its handoff is `docs/UI-UX overhaul/OVERHAUL_NOTES.md` section 12**: what changed since the pause, the new library rule, the string rule, the student's wish list and the opening message. Changelogs go in `docs/UI-UX overhaul/CHANGES13_<Name>.md`.
+The student is resuming the UI/UX overhaul (paused since 2026-10-23) in a new chat. **Its handoff is `docs/UI-UX overhaul/OVERHAUL_NOTES.md` section 12**: what changed since the pause, the new library rule, the string rule, the student's wish list and the opening message. Changelogs go in `docs/UI-UX overhaul/CHANGES13.5_<Name>.md`.
 - **Two parts (the student, 2026-11-27):**
   - **Part 1, now:** finish the Week 8 continuation (`OVERHAUL_NOTES.md` section 12).
   - **Part 2, parked:** the student's wish list and their Week 12 design prompt, saved word for word and not answered (`docs/UI-UX overhaul/OVERHAUL_NOTES_2.md`). Do not start it until the student says so.
+- **Progress:** P4b (structure) is DONE (built 2026-11-28, student-tested 2026-11-29). See `docs/UI-UX overhaul/CHANGES13.5_P4bStructure.md` and OVERHAUL_NOTES section 12 "PROGRESS".
 
 ## AFTER THE DEADLINE (updated 2026-11-23, 00:15)
 

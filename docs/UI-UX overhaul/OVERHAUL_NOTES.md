@@ -367,6 +367,12 @@ is NOT on `main` until the student merges again.
 
 **Git (2026-11-27):** on `experiment`, clean. It is **3 commits ahead of `main`** (the real entry data, the home-page fixes, a handoff). **The student has not merged yet,** so the live site still shows the old title and layout. Vercel deploys `main`.
 - Advice given: merge these first, so the finished content goes live and the overhaul's experiments stay separate. Not done; the student's call.
+- **Decided (2026-11-28): the student merges once Part 1 is finished.** Don't raise it before then.
+- **Images for P4b (2026-11-28): none needed.** The student agreed to SVG for the lattice strip, so no Gemini image was made.
+
+**PROGRESS (Part 1):**
+- **P4b DONE: built 2026-11-28, student-tested 2026-11-29 (PASSED: localhost and phone width in DevTools, no errors).** It has the full-width one-row header with a gold hairline, home and /browse at 1080px, a CSS-grid card list (brought forward from P4c), the `LatticeStrip` key-fret band (above the entries and the footer), and `mooncake.jpg` in a moon-gate arch in "What is a mooncake?" (`public/about-mooncake.webp`, 48 KB). Details are in `CHANGES13.5_P4bStructure.md`.
+- Next: P4c (arch photo frames on the cards, hover lift, the moon-phase divider on the entry page, and the "IMAGE PENDING" emblem, which may need Gemini Brief 2).
 
 ### What changed since the pause (2026-10-23); check these pages before restyling them
 - **Rules (AGENTS.md "Final sprint amendment", 2026-11-19), which REPLACE sections 6 and 7b on these points:**
@@ -413,7 +419,7 @@ is NOT on `main` until the student merges again.
 2. Orient. Look at the local site yourself (headless Edge, section 11 "Facts", only on a throwaway port and never while port 3000 is up).
 3. Confirm Part 1's order with the student (the list above), then take the first step. Each step: a short plan, small changes, tested in all three language modes and at 390 px, then the student commits.
 
-**Changelogs for the resumed overhaul:** in this folder, as `CHANGES13_<Name>.md` (the final sprint numbers by week; Week 14 = 13). **Write them directly, without previewing** (the student's preference since 2026-11-26). Keep this file's section 12 up to date as the living note.
+**Changelogs for the resumed overhaul:** in this folder, as `CHANGES13.5_<Name>.md` (the student renamed the first one from 13 to 13.5 on 2026-11-29, like the CHANGES7.5 files). **Write them directly, without previewing** (the student's preference since 2026-11-26). Keep this file's section 12 up to date as the living note.
 
 ### Opening message for the new chat
 ```

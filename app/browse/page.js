@@ -5,8 +5,9 @@ import PageHeading from "../../components/PageHeading.js";
 import SearchFilter from "../../components/SearchFilter.js";
 
 const styles = {
+  // Wide like the home page (1080px), so the results grid gets three columns.
   wrap: {
-    maxWidth: 720,
+    maxWidth: 1080,
     margin: "0 auto",
     padding: "48px 24px 80px",
   },

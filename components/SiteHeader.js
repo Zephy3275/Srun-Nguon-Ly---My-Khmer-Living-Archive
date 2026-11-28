@@ -17,12 +17,24 @@ const styles = {
     zIndex: 50,
     backgroundColor: "var(--header-bg)",
     backdropFilter: "blur(8px)",
-    borderBottom: "1px solid var(--border)",
   },
+  // The bottom edge: a gold hairline, brightest in the middle, fading out at
+  // both ends (it replaced a plain blue border).
+  hairline: {
+    position: "absolute",
+    left: 0,
+    right: 0,
+    bottom: 0,
+    height: 1,
+    background:
+      "linear-gradient(90deg, transparent, var(--gold-line) 15%, var(--accent) 50%, var(--gold-line) 85%, transparent)",
+  },
+  // The full window width (no max width): the brand at the far left, the links
+  // at the far right. Logged in as a reviewer the links need about 950px, so a
+  // 1080px column would push them to a second row; this way they fit on one
+  // row on a laptop or desktop screen, and still wrap on a phone.
   inner: {
-    maxWidth: 720,
-    margin: "0 auto",
-    padding: "10px 24px",
+    padding: "10px 32px",
     display: "flex",
     flexWrap: "wrap",
     alignItems: "center",
@@ -62,6 +74,7 @@ export default function SiteHeader({ lang }) {
           <LangSwitch lang={lang} />
         </nav>
       </div>
+      <span aria-hidden="true" style={styles.hairline} />
     </header>
   );
 }

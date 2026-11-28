@@ -13,7 +13,6 @@ const clamp = {
 const styles = {
   link: {
     display: "block",
-    width: 300,
     textDecoration: "none",
     color: "inherit",
   },

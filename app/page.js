@@ -1,14 +1,17 @@
-import EntryCard from "../components/EntryCard.js";
+import EntryList from "../components/EntryList.js";
 import ContextAbout from "../components/ContextAbout.js";
 import HeroBanner from "../components/HeroBanner.js";
+import LatticeStrip from "../components/LatticeStrip.js";
 import MoonPhases from "../components/MoonPhases.js";
 import { createClient } from "../utils/supabase/server.js";
 import { getLang } from "../utils/lang.js";
 import { archive, t } from "../utils/strings.js";
 
 const styles = {
+  // The home page is wide (1080px) so the entry grid gets three columns; the
+  // CURATED BY box keeps the old 720px reading width, centred under the hero.
   wrap: {
-    maxWidth: 720,
+    maxWidth: 1080,
     margin: "0 auto",
     padding: "8px 24px 80px",
   },
@@ -38,7 +41,9 @@ const styles = {
   // about 400px of scrolling): the two short ones share the top row,
   // the source sentence gets the full width underneath.
   card: {
-    marginTop: 32,
+    maxWidth: 720,
+    boxSizing: "border-box",
+    margin: "32px auto 0",
     padding: "16px 20px",
     backgroundColor: "var(--surface)",
     border: "1px solid var(--border)",
@@ -68,12 +73,6 @@ const styles = {
     fontFamily: "var(--font-label)",
     fontSize: 14,
     color: "var(--accent)",
-    marginTop: 48,
-  },
-  grid: {
-    display: "flex",
-    flexWrap: "wrap",
-    gap: 24,
     marginTop: 24,
   },
   notice: {
@@ -87,9 +86,7 @@ const styles = {
     lineHeight: 1.7,
   },
   footer: {
-    marginTop: 64,
-    paddingTop: 24,
-    borderTop: "1px solid var(--border)",
+    marginTop: 20,
     fontSize: 13,
     color: "var(--faint)",
   },
@@ -138,6 +135,8 @@ export default async function Home() {
 
         <ContextAbout lang={lang} />
 
+        <LatticeStrip style={{ marginTop: 56 }} />
+
         {error ? (
           <p style={styles.notice}>{t(lang, "HM4")}</p>
         ) : entries.length === 0 ? (
@@ -146,14 +145,11 @@ export default async function Home() {
           <>
             <p style={styles.count}>{t(lang, "HM3", { count: entries.length })}</p>
 
-            <div style={styles.grid}>
-              {entries.map((entry) => (
-                <EntryCard key={entry.id} {...entry} lang={lang} />
-              ))}
-            </div>
+            <EntryList entries={entries} lang={lang} />
           </>
         )}
 
+        <LatticeStrip style={{ marginTop: 64 }} />
         <footer style={styles.footer}>{t(lang, "HM6")}</footer>
       </main>
     </>
