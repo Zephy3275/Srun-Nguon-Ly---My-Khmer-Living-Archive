@@ -118,7 +118,7 @@ export default function SignupForm({ lang }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} style={styles.form} noValidate>
+    <form onSubmit={handleSubmit} style={styles.form} className="form-panel" noValidate>
       <fieldset disabled={loading} style={styles.fields}>
         <label style={styles.label} htmlFor="signup-email">
           {t(lang, "A3")}

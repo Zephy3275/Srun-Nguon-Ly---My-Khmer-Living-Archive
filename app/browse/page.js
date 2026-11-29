@@ -1,15 +1,18 @@
 import { createClient } from "../../utils/supabase/server.js";
 import { getLang } from "../../utils/lang.js";
 import { archive, t } from "../../utils/strings.js";
+import PageBanner from "../../components/PageBanner.js";
 import PageHeading from "../../components/PageHeading.js";
 import SearchFilter from "../../components/SearchFilter.js";
 
 const styles = {
   // Wide like the home page (1080px), so the results grid gets three columns.
+  // The banner above already gives the page its top space, so the heading
+  // starts closer (8px, was 48px) and sits just under the banner's faded edge.
   wrap: {
     maxWidth: 1080,
     margin: "0 auto",
-    padding: "48px 24px 80px",
+    padding: "8px 24px 80px",
   },
   notice: {
     marginTop: 32,
@@ -37,20 +40,23 @@ export default async function Browse() {
   const lang = await getLang();
 
   return (
-    <main style={styles.wrap}>
-      <PageHeading
-        back={{ href: "/", label: t(lang, "P1") }}
-        kicker={t(lang, "S1")}
-        title={archive(lang, "name")}
-      />
+    <>
+      <PageBanner name="browse" />
+      <main style={styles.wrap}>
+        <PageHeading
+          back={{ href: "/", label: t(lang, "P1") }}
+          kicker={t(lang, "S1")}
+          title={archive(lang, "name")}
+        />
 
-      {error ? (
-        <p style={styles.notice}>{t(lang, "HM4")}</p>
-      ) : entries.length === 0 ? (
-        <p style={styles.notice}>{t(lang, "HM5")}</p>
-      ) : (
-        <SearchFilter entries={entries} lang={lang} />
-      )}
-    </main>
+        {error ? (
+          <p style={styles.notice}>{t(lang, "HM4")}</p>
+        ) : entries.length === 0 ? (
+          <p style={styles.notice}>{t(lang, "HM5")}</p>
+        ) : (
+          <SearchFilter entries={entries} lang={lang} />
+        )}
+      </main>
+    </>
   );
 }

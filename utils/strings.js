@@ -249,4 +249,8 @@ export const STRINGS = {
   L2: { en: "EN", km: "EN" },
   L3: { en: "ខ្មែរ", km: "ខ្មែរ" },
   L4: { en: "Language", km: "" },
+
+  // The 404 page (UI/UX overhaul P4d, 2026-11-29). The Khmer is the student's (2026-11-29).
+  NF1: { en: "This page is not in the archive", km: "ទំព័រនេះមិនមាននៅក្នុងបណ្ណសារទេ" },
+  NF2: { en: "The link may be mistyped, or the page may have moved.", km: "អាសយដ្ឋានគេហទំព័រ(លីង)អាចត្រូវបានវាយខុស ឬទំព័រនេះអាចត្រូវបានផ្លាស់ប្តូរទីតាំង។" },
 };

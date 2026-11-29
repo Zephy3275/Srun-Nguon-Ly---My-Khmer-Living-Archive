@@ -44,6 +44,7 @@
   --star: rgba(255, 244, 214, 0.9);
   --scrim: rgba(7, 18, 43, 0.78); /* dark layer under the hero title */
   --gold-line: rgba(242, 198, 95, 0.4); /* thin gold hairlines */
+  --panel: rgba(10, 27, 66, 0.55); /* form panels: see-through dark glass over the sky */
 }
 
 /* The night sky behind every page: a cobalt glow at the top centre, a teal glow
@@ -77,6 +78,18 @@ body {
   background-repeat: no-repeat;
 }
 
+/* A gold ring and a soft gold glow on the text box, dropdown or text area you
+   are typing in, everywhere on the site (forms, search, the reviewer's note).
+   A box-shadow, because the inline styles already set the border and turn
+   the outline off. It comes BEFORE the autofill rules below on purpose: those
+   use the same box-shadow to paint over the browser's pale autofill colour,
+   and must win, so they repeat the ring for a focused autofilled field. */
+input:focus,
+textarea:focus,
+select:focus {
+  box-shadow: 0 0 0 1px var(--accent), 0 0 18px -4px var(--accent);
+}
+
 /* When the browser auto-fills a saved email or password, it paints its own
    pale background over the input. Paint the input's normal dark colour over
    it again and keep the text light. Two separate blocks on purpose: if a
@@ -94,6 +107,30 @@ input:autofill {
   box-shadow: 0 0 0 1000px var(--surface) inset;
   -webkit-text-fill-color: var(--text);
   caret-color: var(--text);
+}
+
+/* An autofilled field that is also focused: the dark paint plus the gold ring.
+   Two blocks again, for the same reason as above. */
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--surface) inset, 0 0 0 1px var(--accent),
+    0 0 18px -4px var(--accent);
+}
+
+input:autofill:focus {
+  box-shadow: 0 0 0 1000px var(--surface) inset, 0 0 0 1px var(--accent),
+    0 0 18px -4px var(--accent);
+}
+
+/* The panel around a form (log in, sign up, add and edit an entry): dark
+   see-through glass with a thin gold border and a soft gold glow under it.
+   Less padding on a phone, more on a wide screen. */
+.form-panel {
+  padding: clamp(18px, 4vw, 32px);
+  background-color: var(--panel);
+  border: 1px solid var(--gold-line);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px -36px var(--gold-line);
+  backdrop-filter: blur(6px);
 }
 
 /* While a form is logging in or saving, its fieldset is disabled. The inline

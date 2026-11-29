@@ -375,7 +375,9 @@ is NOT on `main` until the student merges again.
 - **P4c PLANNED 2026-11-29.** Card photos in an inset moon-gate arch (photo area about 240px), a hover lift with a gold border (a `globals.css` class; no lift with reduced motion), the moon-phase divider between the English and Khmer descriptions on the entry page (both mode only), a double gold frame on the entry photo (not an arch), and the "IMAGE PENDING" emblem. The take-down box and EDIT/DELETE are left for step 5.
   - **Emblem:** the student first chose Gemini (Brief 2, refined in `GEMINI_BRIEFS.md`, run in a new Antigravity chat; the quota allowed 2 images, in `Week8/Gemini_images_from_antigravity/Brief 2/`). The student did not like them, so the AI drew it in SVG (`components/MooncakeEmblem.js`). The student may swap it later.
 - **P4c DONE: built and student-tested 2026-11-29 (PASSED).** The SVG emblem is kept as it is (the student's decision). Details are in `CHANGES13.5_P4cCardsEntry.md`.
-- Next: P4d (forms and auth: framed panels, a gold focus glow, a branded 404, and the Browse and Contribute banners from `hero_A_1` and `hero_A_2`; confirm that assignment with the student first).
+- **P4d DONE: built and student-tested 2026-11-29 (PASSED).** It has glass form panels with a gold border (login, sign-up, add, edit), a site-wide gold focus glow (the autofill fix kept), the branded 404 (`app/not-found.js`, emblem + NF1/NF2), and the banners: `hero_A_1` on Browse and `hero_A_2` on Contribute (`PageBanner.js`). **The student kept that order for now and may swap them in Part 2.** Details are in `CHANGES13.5_P4dFormsBanners.md`.
+  - Khmer for NF1 and NF2: DONE 2026-11-29, the student's own.
+- Next: step 4, the background that "gets dimmer and plain as you scroll", plus motion. Present the options (the student may keep it simple or drop motion). Then step 5 (the pages added since Week 8), step 6 (P6 phone and contrast pass, P7 docs), then the merge.
 
 ### What changed since the pause (2026-10-23); check these pages before restyling them
 - **Rules (AGENTS.md "Final sprint amendment", 2026-11-19), which REPLACE sections 6 and 7b on these points:**

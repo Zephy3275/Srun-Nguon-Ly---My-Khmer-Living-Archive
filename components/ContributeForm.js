@@ -118,7 +118,7 @@ export default function ContributeForm({ entry, lang }) {
   if (sent) return <EntrySentNotice kind={sent} lang={lang} />;
 
   return (
-    <form onSubmit={handleSubmit} style={styles.form} noValidate>
+    <form onSubmit={handleSubmit} style={styles.form} className="form-panel" noValidate>
       <fieldset disabled={loading} style={styles.fields}>
         <EntryFormFields
           values={values}
