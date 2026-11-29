@@ -1,4 +1,5 @@
 import Link from "next/link";
+import MooncakeEmblem from "./MooncakeEmblem.js";
 import { STRINGS, showsEn, showsKm, t } from "../utils/strings.js";
 
 // Shown by ContributeForm instead of the form once a save has worked and the
@@ -14,14 +15,14 @@ const MESSAGES = {
   edited: { heading: "F24", text: "K15" },
 };
 
+// The box's glass, gold border and glow come from .glass-panel (globals.css).
+// The mooncake emblem above the heading marks the moment the entry is sent.
 const styles = {
   box: {
     marginTop: 32,
     padding: 24,
-    backgroundColor: "var(--surface)",
-    border: "1px solid var(--border)",
-    borderRadius: 10,
   },
+  emblem: { marginBottom: 14 },
   heading: {
     fontFamily: "var(--font-heading)",
     fontSize: 28,
@@ -35,7 +36,7 @@ const styles = {
     lineHeight: 1.8,
     margin: "12px 0 24px",
     paddingTop: 12,
-    borderTop: "1px solid var(--border)",
+    borderTop: "1px solid var(--gold-line)",
   },
   row: { display: "flex", flexWrap: "wrap", gap: 12 },
 };
@@ -47,7 +48,10 @@ export default function EntrySentNotice({ kind, lang }) {
   const message = MESSAGES[kind] ?? MESSAGES.added;
   const text = STRINGS[message.text];
   return (
-    <div style={styles.box} role="status">
+    <div style={styles.box} className="glass-panel" role="status">
+      <div style={styles.emblem}>
+        <MooncakeEmblem size={56} />
+      </div>
       <h2 style={styles.heading}>{t(lang, message.heading)}</h2>
       {showsEn(lang) && (
         <p style={lang === "both" ? styles.text : styles.textAlone}>{text.en}</p>

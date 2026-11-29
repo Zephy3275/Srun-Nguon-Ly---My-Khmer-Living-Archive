@@ -15,15 +15,13 @@ const styles = {
     // Sits at the top of the entry page, just under the back link.
     marginTop: 20,
   },
+  // Colours, border and the gold hover glow come from .btn-outline (globals.css).
   edit: {
     padding: "10px 14px",
     fontFamily: "var(--font-label)",
     fontSize: 13,
     letterSpacing: 1,
-    color: "var(--accent)",
-    border: "1px solid var(--border)",
     borderRadius: 8,
-    backgroundColor: "var(--surface)",
     textDecoration: "none",
   },
 };
@@ -31,7 +29,7 @@ const styles = {
 export default function EntryOwnerActions({ id, lang }) {
   return (
     <div style={styles.row}>
-      <Link href={`/entries/${id}/edit`} style={styles.edit}>
+      <Link href={`/entries/${id}/edit`} style={styles.edit} className="btn-outline">
         {t(lang, "E5")}
       </Link>
       <DeleteEntryButton id={id} lang={lang} />

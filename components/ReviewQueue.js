@@ -19,11 +19,16 @@ const PENDING = STRINGS.K7; // the counter's word
 const styles = {
   // How many entries are waiting; goes down as entries are reviewed. The Khmer
   // word is the existing "pending" status word (the student's), no letter spacing.
+  // A small gold pill, like the status badges on MY ENTRIES.
   count: {
-    display: "flex",
+    display: "inline-flex",
     alignItems: "baseline",
     gap: 8,
-    margin: "0 0 16px",
+    margin: "0 0 20px",
+    padding: "5px 14px",
+    border: "1px solid var(--gold-line)",
+    borderRadius: 999,
+    backgroundColor: "var(--panel)",
     fontFamily: "var(--font-label)",
     fontSize: 14,
     color: "var(--accent)",

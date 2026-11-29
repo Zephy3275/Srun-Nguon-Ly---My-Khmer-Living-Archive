@@ -19,13 +19,11 @@ import { STRINGS, t } from "../utils/strings.js";
 // "That didn't go through. ..." : the student's English and Khmer (K12).
 const FAILED = STRINGS.K12;
 
+// The box's glass, gold border and glow come from .glass-panel (globals.css).
 const styles = {
   box: {
     marginTop: 40,
     padding: 20,
-    backgroundColor: "var(--surface)",
-    border: "1px solid var(--border)",
-    borderRadius: 10,
   },
   kicker: {
     margin: 0,
@@ -63,7 +61,7 @@ export default function TakeDownButton({ id, lang }) {
   }
 
   return (
-    <section style={styles.box}>
+    <section style={styles.box} className="glass-panel">
       <p lang={lang === "km" ? "km" : undefined} style={styles.kicker}>
         {t(lang, "R1")}
       </p>

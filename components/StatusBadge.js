@@ -21,6 +21,9 @@ const styles = {
     padding: "4px 10px",
     border: "1px solid currentColor",
     borderRadius: 999,
+    // A faint tint of the badge's own colour inside the pill (14% of it, the
+    // rest see-through), so it reads as a badge, not just an outline.
+    backgroundColor: "color-mix(in srgb, currentColor 14%, transparent)",
     fontSize: 13,
   },
   // Letter spacing is for the English only: spacing between Khmer letters

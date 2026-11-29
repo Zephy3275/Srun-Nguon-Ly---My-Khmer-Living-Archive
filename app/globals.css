@@ -44,6 +44,7 @@
   --star: rgba(255, 244, 214, 0.9);
   --scrim: rgba(7, 18, 43, 0.78); /* dark layer under the hero title */
   --gold-line: rgba(242, 198, 95, 0.4); /* thin gold hairlines */
+  --gold-edge: rgba(242, 198, 95, 0.65); /* outline buttons' border: stronger than a hairline */
   --panel: rgba(10, 27, 66, 0.55); /* form panels: see-through dark glass over the sky */
   --mist: rgba(32, 150, 172, 0.16); /* faint teal mist along the bottom of the sky */
   --mist-drift: rgba(150, 205, 230, 0.18); /* the drifting mist band, pale */
@@ -256,16 +257,39 @@ input:autofill:focus {
     0 0 18px -4px var(--accent);
 }
 
-/* The panel around a form (log in, sign up, add and edit an entry): dark
-   see-through glass with a thin gold border and a soft gold glow under it.
-   Less padding on a phone, more on a wide screen. */
-.form-panel {
-  padding: clamp(18px, 4vw, 32px);
+/* Glass panels: dark see-through glass with a thin gold border and a soft
+   gold glow under it. .form-panel is the panel around a form (log in, sign up,
+   add and edit an entry), with its own padding: less on a phone, more on a
+   wide screen. .glass-panel is the same look for everything else (notices,
+   the review cards, the rows of MY ENTRIES, the take-down box); those set
+   their own padding inline. Components using these classes must not set an
+   inline background or border, or it would beat the class. */
+.form-panel,
+.glass-panel {
   background-color: var(--panel);
   border: 1px solid var(--gold-line);
   border-radius: 14px;
   box-shadow: 0 24px 60px -36px var(--gold-line);
   backdrop-filter: blur(6px);
+}
+
+.form-panel {
+  padding: clamp(18px, 4vw, 32px);
+}
+
+/* A row of MY ENTRIES opens its entry when clicked anywhere, so it behaves
+   like the entry cards: on hover, or with keyboard focus inside it, it lifts
+   a little and its border turns full gold. */
+.entry-row {
+  transition: transform 0.25s ease, border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.entry-row:hover,
+.entry-row:focus-within {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 14px 32px -14px var(--gold-line);
 }
 
 /* While a form is logging in or saving, its fieldset is disabled. The inline
@@ -359,15 +383,31 @@ h2:lang(km) {
   box-shadow: 0 0 18px -4px var(--button);
 }
 
+/* Outline button (SIGN UP, SIGN OUT, EDIT, RETURN, ...): a gold border at
+   rest (--gold-edge), full gold with a glow on hover. (It was the dark blue
+   hairline colour, which almost vanished on the glass panels; then the
+   hairline gold, still a bit dim: the student, 2026-11-29.) */
 .btn-outline {
   background-color: transparent;
   color: var(--accent);
-  border: 1px solid var(--border);
+  border: 1px solid var(--gold-edge);
 }
 
 .btn-outline:hover:not(:disabled) {
   border-color: var(--accent);
   box-shadow: 0 0 16px -6px var(--accent);
+}
+
+/* A destructive button (DELETE): coral outline, coral glow on hover. */
+.btn-danger {
+  background-color: transparent;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+  transition: box-shadow 0.2s ease;
+}
+
+.btn-danger:hover:not(:disabled) {
+  box-shadow: 0 0 16px -6px var(--danger);
 }
 
 /* Entry cards (components/EntryCard.js). Resting: the dark glass card with a
@@ -427,13 +467,16 @@ h2:lang(km) {
     animation: none;
   }
 
-  /* Cards still turn gold on hover, but do not move. */
-  .entry-card {
+  /* Cards and MY ENTRIES rows still turn gold on hover, but do not move. */
+  .entry-card,
+  .entry-row {
     transition: none;
   }
 
   .entry-card-link:hover .entry-card,
-  .entry-card-link:focus-visible .entry-card {
+  .entry-card-link:focus-visible .entry-card,
+  .entry-row:hover,
+  .entry-row:focus-within {
     transform: none;
   }
 }

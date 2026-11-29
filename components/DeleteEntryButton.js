@@ -18,14 +18,15 @@ const base = {
   letterSpacing: 1,
   borderRadius: 8,
   cursor: "pointer",
-  backgroundColor: "var(--surface)",
 };
 
+// DELETE (both steps): its coral colour, border and coral hover glow come from
+// .btn-danger (globals.css). CANCEL stays a plain, quiet button.
 const styles = {
   row: { display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" },
   ask: { fontSize: 14, color: "var(--text-soft)" },
-  delete: { ...base, color: "var(--danger)", border: "1px solid var(--danger)" },
-  cancel: { ...base, color: "var(--muted)", border: "1px solid var(--border)" },
+  delete: base,
+  cancel: { ...base, color: "var(--muted)", border: "1px solid var(--border)", backgroundColor: "var(--surface)" },
   error: { color: "var(--danger)", fontSize: 14, margin: "12px 0 0" },
 };
 
@@ -62,7 +63,7 @@ export default function DeleteEntryButton({ id, lang }) {
   if (!confirming) {
     return (
       <div>
-        <button type="button" style={styles.delete} onClick={() => setConfirming(true)}>
+        <button type="button" style={styles.delete} className="btn-danger" onClick={() => setConfirming(true)}>
           {t(lang, "E6")}
         </button>
         {error && <p style={styles.error}>{error}</p>}
@@ -73,7 +74,7 @@ export default function DeleteEntryButton({ id, lang }) {
   return (
     <div style={styles.row}>
       <span style={styles.ask}>{t(lang, "E7")}</span>
-      <button type="button" style={styles.delete} disabled={loading} onClick={handleDelete}>
+      <button type="button" style={styles.delete} className="btn-danger" disabled={loading} onClick={handleDelete}>
         {loading ? <Loader size={16} label={t(lang, "E9")} /> : t(lang, "E8")}
       </button>
       <button

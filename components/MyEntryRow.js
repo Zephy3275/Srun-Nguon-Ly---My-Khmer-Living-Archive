@@ -13,13 +13,12 @@ const HINTS = {
 };
 
 const styles = {
+  // The glass, gold border and glow come from .glass-panel, the hover lift
+  // from .entry-row (both in globals.css).
   row: {
     // The title link's cover (below) stretches to this box, so the whole row opens the entry.
     position: "relative",
     padding: 20,
-    backgroundColor: "var(--surface)",
-    border: "1px solid var(--border)",
-    borderRadius: 10,
   },
   title: {
     display: "block",
@@ -60,6 +59,7 @@ const styles = {
     lineHeight: 1.6,
     whiteSpace: "pre-wrap",
   },
+  // Colours, border and hover glow come from .btn-outline (globals.css).
   edit: {
     // Above the cover, so a click on EDIT goes to the edit page, not the entry.
     position: "relative",
@@ -68,8 +68,6 @@ const styles = {
     fontFamily: "var(--font-label)",
     fontSize: 13,
     letterSpacing: 1,
-    color: "var(--accent)",
-    border: "1px solid var(--border)",
     borderRadius: 8,
     textDecoration: "none",
   },
@@ -83,7 +81,7 @@ export default function MyEntryRow({ entry, lang }) {
   const hint = HINTS[entry.status];
   const khmerTitle = isKhmerText(lang, entry.title_khmer);
   return (
-    <li style={styles.row}>
+    <li style={styles.row} className="glass-panel entry-row">
       <Link
         href={`/entries/${entry.id}`}
         lang={khmerTitle ? "km" : undefined}
@@ -98,7 +96,7 @@ export default function MyEntryRow({ entry, lang }) {
       <div style={styles.statusRow}>
         <StatusBadge status={entry.status} lang={lang} />
         {entry.status === "returned" && (
-          <Link href={`/entries/${entry.id}/edit`} style={styles.edit}>
+          <Link href={`/entries/${entry.id}/edit`} style={styles.edit} className="btn-outline">
             {t(lang, "E5")}
           </Link>
         )}

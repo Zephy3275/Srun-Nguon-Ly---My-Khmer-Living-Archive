@@ -5,12 +5,10 @@
 
 import { showsEn, showsKm } from "../utils/strings.js";
 
+// The box's glass, gold border and glow come from .glass-panel (globals.css).
 const styles = {
   box: {
     padding: 24,
-    backgroundColor: "var(--surface)",
-    border: "1px solid var(--border)",
-    borderRadius: 10,
     color: "var(--muted)",
     lineHeight: 1.7,
   },
@@ -18,7 +16,7 @@ const styles = {
   km: {
     margin: "8px 0 0",
     paddingTop: 8,
-    borderTop: "1px solid var(--border)",
+    borderTop: "1px solid var(--gold-line)",
     fontSize: 15,
     color: "var(--muted-dim)",
   },
@@ -28,7 +26,7 @@ styles.kmAlone = { margin: 0, fontSize: 15 };
 
 export default function BilingualNotice({ en, km, lang = "both" }) {
   return (
-    <div style={styles.box} role="status">
+    <div style={styles.box} className="glass-panel" role="status">
       {showsEn(lang) && <p style={styles.en}>{en}</p>}
       {showsKm(lang) && (
         <p style={lang === "both" ? styles.km : styles.kmAlone} lang="km">
