@@ -15,7 +15,8 @@
 //    slide past and the far sky stays still, which gives a sense of depth.
 //
 // The twinkle and the mist stand still for visitors whose system asks for
-// reduced motion.
+// reduced motion. Text over the sky stays readable thanks to a soft dark halo
+// around the letters (the body's text-shadow in globals.css).
 
 export default function NightSky() {
   return (

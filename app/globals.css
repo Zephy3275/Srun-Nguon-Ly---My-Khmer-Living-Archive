@@ -51,6 +51,7 @@
   --star-glow: rgba(255, 244, 214, 0.32); /* the soft halo around a bright star */
   --nebula: rgba(70, 125, 235, 0.45); /* soft cobalt clouds in the near layer */
   --nebula-teal: rgba(45, 175, 195, 0.36); /* soft teal clouds in the near layer */
+  --text-halo: rgba(7, 18, 43, 0.85); /* the soft dark glow behind text on the sky */
 }
 
 /* ---- The night sky (components/NightSky.js) ----
@@ -214,6 +215,33 @@ body {
   background-repeat: repeat-y;
 }
 
+/* ---- A soft dark halo behind text (P6 contrast pass, 2026-11-29) ----
+   Text that sits straight on the night sky (page headings, their gold labels
+   and grey sentences, the entry page's text, counts, the footer, the 404 page)
+   could lose contrast when a bright cloud drifted behind it: about 3.4:1,
+   below the 4.5:1 that WCAG AA asks for. A dark band behind the whole content
+   column fixed the numbers but made the site gloomy (the student did not like
+   it), so instead every letter gets a soft midnight glow just around it. On a
+   dark card or panel the glow is invisible; over a bright cloud it sets the
+   letters apart from the sky. The contrast formula cannot measure a glow, so
+   this was checked by eye on screenshots of the brightest spots.
+   text-shadow is inherited, so one rule on body covers every page. Buttons
+   and form fields are reset, so they look exactly as before. */
+body {
+  text-shadow: 0 0 2px var(--text-halo), 0 0 10px var(--text-halo);
+}
+
+button,
+input,
+textarea,
+select,
+.btn-filled,
+.btn-outline,
+.btn-danger,
+.nav-btn {
+  text-shadow: none;
+}
+
 /* A gold ring and a soft gold glow on the text box, dropdown or text area you
    are typing in, everywhere on the site (forms, search, the reviewer's note).
    A box-shadow, because the inline styles already set the border and turn
@@ -374,6 +402,7 @@ h2:lang(km) {
   background-color: var(--button);
   color: var(--on-button);
   border: 1px solid var(--button);
+  transition: filter 0.2s ease, box-shadow 0.2s ease; /* same reason as .btn-outline */
 }
 
 /* Hover on a button: a little brighter, with a soft glow in its own colour
@@ -391,6 +420,9 @@ h2:lang(km) {
   background-color: transparent;
   color: var(--accent);
   border: 1px solid var(--gold-edge);
+  /* Its own short fade, so the glow eases out when the mouse leaves, also on
+     buttons without .nav-btn (EDIT on MY ENTRIES used to snap). */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-outline:hover:not(:disabled) {

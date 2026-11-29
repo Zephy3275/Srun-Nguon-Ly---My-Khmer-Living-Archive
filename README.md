@@ -32,8 +32,11 @@ What I did for them:
   - The database's length limits count characters and do not check letters, so Khmer text is never rejected for being Khmer.
   - The Khmer fields on the add-entry form are optional. After a classmate tested the form, I saw that requiring them meant a contributor who doesn't know Khmer could not post at all.
 - **Phones.** Every main page was checked at 390 px wide in all three language modes, logged out, as a contributor and as the reviewer: no sideways scrolling, and the header wraps.
+- **Easy to read, calm to look at.**
+  - Every text colour was checked for contrast with a script. Inside cards, panels and the header, all text is at 4.5:1 or better (the WCAG AA level). Text that sits straight on the night sky could drop to about 3.4:1 when a bright cloud drifts behind it, so every letter has a soft dark glow just around it. The contrast formula cannot measure a glow, so that part was checked by eye on screenshots, not by numbers. (A darker band behind the whole page passed the numbers, but made the site too gloomy, so I chose the glow.)
+  - The moving parts (twinkling stars, drifting mist, cards that lift on hover) stand still for visitors whose phone or computer asks for reduced motion.
 - **Slow connections.**
-  - The big hero picture comes in two sizes (900 and 2000 px wide), and the browser picks the one that fits its screen.
+  - The big hero picture and the two page banners (Browse, Add an entry) each come in two sizes (900 and 2000 px wide), and the browser picks the one that fits its screen.
   - Photos are limited to 5 MB.
   - The pages are built on the server, so the entries arrive with the page.
 - **Dates in Phnom Penh time.** The review queue shows dates in Phnom Penh time (UTC+7), not UTC.
@@ -178,12 +181,14 @@ I used AI for almost all of the code, and I say so plainly. The model names are 
 | Week 4 | Claude Code, Claude Sonnet 5 | Wrote the first descriptions of my nine mooncakes in English and translated them into Khmer | Replaced on Nov 26 (the last two rows). Some of its general facts (Teochew-style Peah, the snow skin Pandan, a second yolk as a gift) are still in the new text: I kept them without checking them against the shop |
 | Week 6 | Claude Code, Claude Sonnet 5 | Filled the gaps in my own data model worksheet; wrote the table, policy and insert SQL | Kept after reading; I ran all SQL by hand |
 | Weeks 7 to 12 | Claude Code, Claude Sonnet 5.5 | Planning, SQL, the contribution form, edit and delete, the gate, the review queue, the fixes, the console attack kits, the changelogs in `docs/` | Kept after reviewing every change before I committed it; my AI-assisted commits say so |
-| Week 8 | Gemini, in Antigravity | Painted the hero picture, from a brief Claude wrote | Kept, credited below |
+| Week 8 | Gemini, in Antigravity | Painted three versions of the hero picture from a brief Claude wrote, and a mooncake picture | Kept, credited below: one painting is the hero; since Nov 29 the other two are the Browse and Add an entry banners, and since Nov 28 the mooncake picture is in "What is a mooncake?" |
 | Week 8 onwards | Gemini, in the Gemini web app | Made the site icon and the loading animation's artwork; Claude Code (Sonnet 5.5) cut them out and added them to the site | Kept, credited below |
 | Week 13 | Claude Code, Claude Opus 5.5 | The final checklist and scans, the language switch and the script that builds `utils/strings.js`, the reviewer's take-down (the SQL change and the button), this README and `docs/database.md` | Kept after testing each step |
 | Week 13 | Gemini 4 Neon | Drafted the Khmer for 151 interface strings | I chose the key words (entry, publish, reviewer, return, MY ENTRIES), read some of the strings and changed several words. I have not read every one. |
 | Nov 26 (after the deadline) | Claude Code, Claude Opus 5.5 | Rewrote the nine entry descriptions from my own edits and the facts I gave (sizes, yolks, sweetness, the Peah spelling); built the SQL that updated them | I edited two descriptions first and asked for one to be longer; I ran the SQL myself and checked the live site |
 | Nov 26 (after the deadline) | Gemini 4 Neon | Translated the nine new descriptions into Khmer | I also tried Google Translate; Claude compared the two, and I chose Gemini's and changed four words |
+| Nov 28 to 29 (after the deadline) | Claude Code, Claude Opus 5.5 | Finished the design overhaul started in Week 8: the wider layout and one-row header, the gold key-fret border, arch photo frames, the glass panels, the gold focus glow, the 404 page, the page banners, the night sky that stays behind every page (twinkling stars, drifting mist, clouds that scroll past), the new look for the review queue and MY ENTRIES, and a contrast and phone check | I chose between the options it gave me, tested every step and asked for changes (the twinkle and clouds were too faint, a line showed across the screen, the EDIT border was too dim). The Khmer for the 404 page is mine. |
+| Nov 29 (after the deadline) | Gemini, in Antigravity | Two designs for a mooncake-mould emblem, from a brief Claude wrote | Dropped: they looked like a generic mandala. Claude drew the emblem in code instead. |
 
 **The Khmer, honestly:**
 - The nine entries' Khmer descriptions were translated by Gemini 4 Neon on Nov 26, replacing Claude's Week 4 translation. I chose it over Google Translate's and changed four words.
@@ -198,6 +203,8 @@ I used AI for almost all of the code, and I say so plainly. The model names are 
 - **A false hint.** It wrote "Only you can see it for now" for pending entries. That is false, because reviewers can see them too.
 - **An unannounced change.** It added a "queue could not be loaded" message without telling me. I found it later in the changelog.
 - **A wrong model name.** Gemini's translated file said it was from "Gemini 3.1 Pro". It was Gemini 4 Neon.
+- **A line across the screen.** The clouds in the new night sky repeat down the page in tiles. One cloud sat so low that the browser cut it off at the tile's edge, which drew a straight line across the screen. I spotted it while testing, and the AI fixed it by keeping every cloud inside its tile.
+- **Pretty, but harder to read.** The brighter sky and clouds made some text that sits straight on the sky fall below the contrast it needs. The AI caught this in its own contrast check (calculated), before I had noticed. Its first fix, a dark band behind the content, made the whole site gloomy and I rejected it. The second, a soft dark glow around the letters, kept the bright sky.
 - **One mistake was mine.** My first console attack used the placeholder id, returned a 400 and proved nothing. I re-ran it with a real id.
 
 **How I checked the work:**
@@ -215,7 +222,10 @@ I used AI for almost all of the code, and I say so plainly. The model names are 
 - **The entry descriptions:** first written by AI in Week 4 (English, and a Khmer translation) and left unchanged until Nov 26, after the final deadline. Then they were rewritten by AI from my own edits and what I know from the shop, and translated into Khmer by Gemini 4 Neon (section 5). A few general facts from the Week 4 text are still in them, unchecked (listed in `docs/final sprint/CHANGES13_RealEntryData.md`).
 - **Artwork made with Gemini:**
   - the hero picture (`public/hero-moon-900.webp`, `public/hero-moon-2000.webp`), made in Antigravity;
+  - the two page banners (`public/banner-browse-*.webp`, `public/banner-contribute-*.webp`), two more versions from the same Antigravity brief, cropped by Claude Code;
+  - the mooncake picture in "What is a mooncake?" (`public/about-mooncake.webp`), made in Antigravity and cropped by Claude Code. It is an illustration, not one of the shop's mooncakes;
   - the site icon (`app/icon.png`) and the loading animation (`public/loader-center.png`, `public/loader-rings.png`), made in the Gemini web app.
+- **Drawn in code, not images:** the mooncake-mould emblem, the gold key-fret border, the moon phases and the night sky were written by Claude Code (SVG and CSS).
 - **Fonts:** Cormorant Garamond, Jost, Noto Sans Khmer and Noto Serif Khmer, from Google Fonts, loaded with `next/font`.
 - **The starter template and lab guides:** ICT 340, AUPP.
 - **Testers:** two classmates, who tested the live site in Sprints 2 and 3; one also attacked it from the console (not named, because I have not asked them).
