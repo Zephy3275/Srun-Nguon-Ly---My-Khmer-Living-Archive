@@ -45,37 +45,172 @@
   --scrim: rgba(7, 18, 43, 0.78); /* dark layer under the hero title */
   --gold-line: rgba(242, 198, 95, 0.4); /* thin gold hairlines */
   --panel: rgba(10, 27, 66, 0.55); /* form panels: see-through dark glass over the sky */
+  --mist: rgba(32, 150, 172, 0.16); /* faint teal mist along the bottom of the sky */
+  --mist-drift: rgba(150, 205, 230, 0.18); /* the drifting mist band, pale */
+  --star-glow: rgba(255, 244, 214, 0.32); /* the soft halo around a bright star */
+  --nebula: rgba(70, 125, 235, 0.45); /* soft cobalt clouds in the near layer */
+  --nebula-teal: rgba(45, 175, 195, 0.36); /* soft teal clouds in the near layer */
 }
 
-/* The night sky behind every page: a cobalt glow at the top centre, a teal glow
-   at the top right, and a scatter of faint stars (the first layers, drawn in
-   the first 560px of the page). The page colour (--bg) stays underneath. */
-body {
+/* ---- The night sky (components/NightSky.js) ----
+   A layer pinned to the window (position: fixed) behind everything else
+   (z-index -1), so the page scrolls over it and the sky never runs out. It used
+   to be the body's own background, which only covered the top of the page:
+   lower down everything went flat and dark (the student's Week 8 feedback).
+   Every position is a % of the window, so the stars spread over all of it.
+   Layers, top to bottom: still stars, the teal glow at the top right, the
+   cobalt glow at the top centre, the faint teal mist along the bottom, and
+   the blue gradient. The page colour (--bg) stays underneath. */
+.night-sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden; /* the drifting mist is twice as wide: clip it to the window */
   background-image:
     radial-gradient(circle at 6% 9%, var(--star) 0 1px, transparent 1.7px),
-    radial-gradient(circle at 14% 31%, var(--star) 0 1.4px, transparent 2.0999999999999996px),
+    radial-gradient(circle at 14% 31%, var(--star) 0 1.4px, transparent 2.1px),
     radial-gradient(circle at 22% 14%, var(--star) 0 1px, transparent 1.7px),
     radial-gradient(circle at 29% 42%, var(--star) 0 1px, transparent 1.7px),
     radial-gradient(circle at 37% 8%, var(--star) 0 1.6px, transparent 2.3px),
     radial-gradient(circle at 45% 26%, var(--star) 0 1px, transparent 1.7px),
     radial-gradient(circle at 53% 12%, var(--star) 0 1px, transparent 1.7px),
-    radial-gradient(circle at 61% 37%, var(--star) 0 1.4px, transparent 2.0999999999999996px),
+    radial-gradient(circle at 61% 37%, var(--star) 0 1.4px, transparent 2.1px),
     radial-gradient(circle at 68% 7%, var(--star) 0 1px, transparent 1.7px),
     radial-gradient(circle at 75% 22%, var(--star) 0 1.8px, transparent 2.5px),
     radial-gradient(circle at 83% 40%, var(--star) 0 1px, transparent 1.7px),
-    radial-gradient(circle at 90% 15%, var(--star) 0 1.4px, transparent 2.0999999999999996px),
+    radial-gradient(circle at 90% 15%, var(--star) 0 1.4px, transparent 2.1px),
     radial-gradient(circle at 95% 33%, var(--star) 0 1px, transparent 1.7px),
     radial-gradient(circle at 11% 52%, var(--star) 0 1px, transparent 1.7px),
     radial-gradient(circle at 57% 50%, var(--star) 0 1px, transparent 1.7px),
     radial-gradient(circle at 80% 56%, var(--star) 0 1px, transparent 1.7px),
-    radial-gradient(ellipse 45% 560px at 92% 0%, var(--sky-teal) 0%, transparent 100%),
-    radial-gradient(ellipse 85% 760px at 50% 0%, var(--sky) 0%, transparent 100%),
+    radial-gradient(circle at 4% 68%, var(--star) 0 1.2px, transparent 1.9px),
+    radial-gradient(circle at 18% 78%, var(--star) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 33% 63%, var(--star) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 41% 88%, var(--star) 0 1.4px, transparent 2.1px),
+    radial-gradient(circle at 49% 72%, var(--star) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 64% 82%, var(--star) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 72% 66%, var(--star) 0 1.2px, transparent 1.9px),
+    radial-gradient(circle at 87% 76%, var(--star) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 93% 92%, var(--star) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 26% 95%, var(--star) 0 1px, transparent 1.7px),
+    radial-gradient(ellipse 45% 70% at 92% 0%, var(--sky-teal) 0%, transparent 100%),
+    radial-gradient(ellipse 85% 85% at 50% 0%, var(--sky) 0%, transparent 100%),
+    radial-gradient(ellipse 90% 40% at 35% 100%, var(--mist) 0%, transparent 100%),
     linear-gradient(180deg, var(--sky-deep) 0%, var(--bg) 100%);
-  background-size: 100% 560px, 100% 560px, 100% 560px, 100% 560px,
-    100% 560px, 100% 560px, 100% 560px, 100% 560px, 100% 560px, 100% 560px,
-    100% 560px, 100% 560px, 100% 560px, 100% 560px, 100% 560px, 100% 560px,
-    auto, auto, 100% 1600px;
   background-repeat: no-repeat;
+}
+
+/* Twinkling stars: two sets on top of the sky. Each star has a bright core
+   and a soft halo (--star-glow) around it, so it reads as a glint. Each set
+   fades from almost gone to fully bright and back. Different speeds (3.5s and
+   4.5s), and set B starts part-way through, so the sets never pulse together.
+   (The first version, at 5s/7s from 25% to full brightness with no halo, was
+   too faint to notice: the student, 2026-11-29.) */
+.twinkle {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+}
+
+.twinkle-a {
+  background-image:
+    radial-gradient(circle at 17% 20%, var(--star) 0 2px, var(--star-glow) 2.8px, transparent 8px),
+    radial-gradient(circle at 48% 58%, var(--star) 0 1.8px, var(--star-glow) 2.6px, transparent 7px),
+    radial-gradient(circle at 78% 85%, var(--star) 0 2px, var(--star-glow) 2.8px, transparent 8px),
+    radial-gradient(circle at 35% 75%, var(--star) 0 1.7px, var(--star-glow) 2.5px, transparent 7px),
+    radial-gradient(circle at 88% 48%, var(--star) 0 1.8px, var(--star-glow) 2.6px, transparent 7px),
+    radial-gradient(circle at 8% 88%, var(--star) 0 1.7px, var(--star-glow) 2.5px, transparent 7px),
+    radial-gradient(circle at 58% 30%, var(--star) 0 1.8px, var(--star-glow) 2.6px, transparent 7px),
+    radial-gradient(circle at 28% 45%, var(--star) 0 1.7px, var(--star-glow) 2.5px, transparent 7px);
+  animation: star-twinkle 3.5s ease-in-out infinite;
+}
+
+.twinkle-b {
+  background-image:
+    radial-gradient(circle at 63% 18%, var(--star) 0 2px, var(--star-glow) 2.8px, transparent 8px),
+    radial-gradient(circle at 25% 60%, var(--star) 0 1.8px, var(--star-glow) 2.6px, transparent 7px),
+    radial-gradient(circle at 70% 46%, var(--star) 0 1.7px, var(--star-glow) 2.5px, transparent 7px),
+    radial-gradient(circle at 52% 90%, var(--star) 0 1.9px, var(--star-glow) 2.7px, transparent 8px),
+    radial-gradient(circle at 96% 62%, var(--star) 0 1.7px, var(--star-glow) 2.5px, transparent 7px),
+    radial-gradient(circle at 40% 35%, var(--star) 0 1.8px, var(--star-glow) 2.6px, transparent 7px),
+    radial-gradient(circle at 12% 40%, var(--star) 0 1.8px, var(--star-glow) 2.6px, transparent 7px),
+    radial-gradient(circle at 84% 28%, var(--star) 0 1.7px, var(--star-glow) 2.5px, transparent 7px);
+  animation: star-twinkle 4.5s ease-in-out -2s infinite;
+}
+
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.08;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* B2, drifting mist: a faint band of mist along the bottom of the window that
+   slides slowly to the left. The band is twice the window's width and made of
+   two identical halves (one 50%-wide tile repeated), so moving it left by
+   exactly half brings it back to the same picture: the loop has no jump.
+   One full loop takes 80 seconds. */
+.mist-drift {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 200%;
+  height: 38%;
+  /* Each mist patch fades out inside its tile's width (same rule as the
+     near layer's clouds), so no vertical seam shows where the tiles meet. */
+  background-image:
+    radial-gradient(ellipse 30% 55% at 26% 78%, var(--mist-drift) 0%, transparent 72%),
+    radial-gradient(ellipse 30% 42% at 72% 88%, var(--mist-drift) 0%, transparent 72%);
+  background-size: 50% 100%;
+  background-repeat: repeat-x;
+  animation: mist-drift 80s linear infinite;
+}
+
+@keyframes mist-drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---- The NEAR layer (A2, also in components/NightSky.js) ----
+   A see-through sheet as tall as the whole page, just in front of the pinned
+   sky and behind the content. It scrolls WITH the page, so while you scroll
+   its clouds and stars slide past and the sky behind stays still: the two
+   speeds give a feeling of depth (parallax), with no JavaScript.
+   Two repeating tiles of different heights (1300px of soft cobalt and teal
+   nebula clouds, 900px of brighter stars), so together they repeat only
+   rarely and the pattern does not look stamped. It needs `body` to be
+   position: relative (below), so "as tall as the page" means the body. */
+body {
+  position: relative;
+}
+
+.night-near {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 9% 12%, var(--star) 0 1.6px, var(--star-glow) 2.4px, transparent 6px),
+    radial-gradient(circle at 46% 38%, var(--star) 0 1.4px, var(--star-glow) 2.2px, transparent 5px),
+    radial-gradient(circle at 91% 55%, var(--star) 0 1.6px, var(--star-glow) 2.4px, transparent 6px),
+    radial-gradient(circle at 27% 81%, var(--star) 0 1.4px, var(--star-glow) 2.2px, transparent 5px),
+    radial-gradient(circle at 67% 93%, var(--star) 0 1.5px, var(--star-glow) 2.3px, transparent 6px),
+    /* The clouds. Each one must fade out INSIDE its tile (its centre, plus
+       70% of its height, between 0% and 100%), or the browser cuts it off at
+       the tile's edge and a straight line shows across the screen. A cloud
+       at 96% did exactly that (the student spotted the line, 2026-11-29). */
+    radial-gradient(ellipse 40% 22% at 18% 28%, var(--nebula) 0%, transparent 70%),
+    radial-gradient(ellipse 26% 14% at 70% 12%, var(--nebula-teal) 0%, transparent 70%),
+    radial-gradient(ellipse 36% 20% at 82% 58%, var(--nebula-teal) 0%, transparent 70%),
+    radial-gradient(ellipse 30% 16% at 45% 84%, var(--nebula) 0%, transparent 70%);
+  background-size: 100% 900px, 100% 900px, 100% 900px, 100% 900px, 100% 900px,
+    100% 1300px, 100% 1300px, 100% 1300px, 100% 1300px;
+  background-repeat: repeat-y;
 }
 
 /* A gold ring and a soft gold glow on the text box, dropdown or text area you
@@ -183,15 +318,21 @@ h2:lang(km) {
   text-decoration: none;
   border-radius: 6px;
   cursor: pointer;
+  /* The hover changes below fade in over 0.2s instead of jumping. */
+  transition: background-color 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease, box-shadow 0.2s ease, text-shadow 0.2s ease,
+    filter 0.2s ease;
 }
 
 .nav-link {
   color: var(--text);
 }
 
+/* Hover: gold letters with a soft gold glow around them. */
 .nav-link:hover {
   background-color: var(--surface);
   color: var(--accent);
+  text-shadow: 0 0 12px var(--gold-line);
 }
 
 /* "← BACK TO …" links: underline on hover. */
@@ -211,8 +352,11 @@ h2:lang(km) {
   border: 1px solid var(--button);
 }
 
+/* Hover on a button: a little brighter, with a soft glow in its own colour
+   (red for the main button, gold for the outline one). */
 .btn-filled:hover:not(:disabled) {
   filter: brightness(1.12);
+  box-shadow: 0 0 18px -4px var(--button);
 }
 
 .btn-outline {
@@ -223,6 +367,7 @@ h2:lang(km) {
 
 .btn-outline:hover:not(:disabled) {
   border-color: var(--accent);
+  box-shadow: 0 0 16px -6px var(--accent);
 }
 
 /* Entry cards (components/EntryCard.js). Resting: the dark glass card with a
@@ -273,6 +418,12 @@ h2:lang(km) {
 @media (prefers-reduced-motion: reduce) {
   .loader-icon,
   .loader-rings {
+    animation: none;
+  }
+
+  /* The twinkling stars stand still (at full brightness), the mist too. */
+  .twinkle,
+  .mist-drift {
     animation: none;
   }
 

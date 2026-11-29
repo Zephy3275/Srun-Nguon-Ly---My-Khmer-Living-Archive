@@ -5,6 +5,7 @@ import {
   Noto_Serif_Khmer,
 } from "next/font/google";
 import "./globals.css";
+import NightSky from "../components/NightSky.js";
 import SiteHeader from "../components/SiteHeader.js";
 import { getLang } from "../utils/lang.js";
 import { archive, t } from "../utils/strings.js";
@@ -69,6 +70,7 @@ export default async function RootLayout({ children }) {
           minHeight: "100vh",
         }}
       >
+        <NightSky />
         <SiteHeader lang={lang} />
         {children}
       </body>

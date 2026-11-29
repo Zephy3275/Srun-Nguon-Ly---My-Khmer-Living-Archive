@@ -2,6 +2,7 @@ import EntryList from "../components/EntryList.js";
 import ContextAbout from "../components/ContextAbout.js";
 import HeroBanner from "../components/HeroBanner.js";
 import LatticeStrip from "../components/LatticeStrip.js";
+import MooncakeEmblem from "../components/MooncakeEmblem.js";
 import MoonPhases from "../components/MoonPhases.js";
 import { createClient } from "../utils/supabase/server.js";
 import { getLang } from "../utils/lang.js";
@@ -85,7 +86,11 @@ const styles = {
     color: "var(--muted)",
     lineHeight: 1.7,
   },
+  // The small mooncake emblem, then the footer sentence beside it.
   footer: {
+    display: "flex",
+    alignItems: "center",
+    gap: 12,
     marginTop: 20,
     fontSize: 13,
     color: "var(--faint)",
@@ -150,7 +155,10 @@ export default async function Home() {
         )}
 
         <LatticeStrip style={{ marginTop: 64 }} />
-        <footer style={styles.footer}>{t(lang, "HM6")}</footer>
+        <footer style={styles.footer}>
+          <MooncakeEmblem size={32} />
+          <span>{t(lang, "HM6")}</span>
+        </footer>
       </main>
     </>
   );
