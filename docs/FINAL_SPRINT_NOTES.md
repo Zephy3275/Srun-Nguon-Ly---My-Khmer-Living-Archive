@@ -29,7 +29,13 @@ The list as first written:
 
 **Optional, the student's "maybe at the weekend" list (do not push):** the Ingredients field, saltiness, CONTRIBUTED BY and source in Khmer on the entry cards.
 
-## UX/UI chat: start here (written 2026-11-27)
+## UX/UI PART 2 chat: start here (written 2026-11-29)
+
+**Part 1 is finished and committed** (`b260410`). **Part 2 starts in a new chat. Its handoff and opening message are `docs/UI-UX overhaul/OVERHAUL_NOTES_2.md` section 0 and section 5.** The new chat begins with discussion and ideation (the student's list is "barebone"), with no code until a plan is agreed.
+- Git: `experiment` is 10 commits ahead of `main`. **The student will merge after Part 2**, so the live site still shows the old look and the old entry text (see OVERHAUL_NOTES_2 section 0 for the caveat to mention once).
+- Still open outside the UX/UI work: Q&A prep and the two Show Your Archive replies (both Thu Dec 4), the video resubmission (no date), taking down "Lab11 part 4".
+
+## UX/UI chat: start here (written 2026-11-27; Part 1 is now finished)
 
 The student is resuming the UI/UX overhaul (paused since 2026-10-23) in a new chat. **Its handoff is `docs/UI-UX overhaul/OVERHAUL_NOTES.md` section 12**: what changed since the pause, the new library rule, the string rule, the student's wish list and the opening message. Changelogs go in `docs/UI-UX overhaul/CHANGES13.5_<Name>.md`.
 - **Two parts (the student, 2026-11-27):**

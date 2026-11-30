@@ -12,7 +12,7 @@
 > copied into the repo as `docs/UI-UX overhaul/MOCKUP_BRIEFS.md` so any chat can read them. Do not put keys,
 > tokens or passwords in this file or anywhere in the repo (the repository is public).
 
-> **STATUS (2026-11-27): RESUMING in a new chat, after the final deadline. Read section 12 FIRST.** It says
+> **STATUS (2026-11-29): PART 1 FINISHED (section 12 "PROGRESS"). PART 2 continues in `OVERHAUL_NOTES_2.md`: read that first.** Earlier status (2026-11-27): resumed after the final deadline, section 12. It says
 > what changed in the site and the rules since the pause, and what comes next. Sections 1 to 11 are the history
 > of Weeks 8 and 9; where they conflict with section 12, section 12 wins.
 >
@@ -385,7 +385,7 @@ is NOT on `main` until the student merges again.
   - **Phone width, measured:** 27 checks (9 logged-out pages x 3 modes) at 390px, no overflow.
   - **README:** sections 2, 5 and 6 updated (credits for the banners and `about-mooncake.webp`, the overhaul's AI-use rows, two "AI got it wrong" items).
   - Details are in `CHANGES13.5_PhoneContrastDocs.md`.
-- **PART 1 IS FINISHED (2026-11-29).** The student merges `experiment` into `main`, pushes, and checks the live site. Part 2 (`OVERHAUL_NOTES_2.md`) stays parked until the student says so. Scroll fade-ins (option C) are still optional.
+- **PART 1 IS FINISHED (2026-11-29), committed as `b260410`.** The student chose to merge only after Part 2. **Part 2 starts in a new chat: its handoff is `OVERHAUL_NOTES_2.md` (section 0, and the opening message in section 5).** Scroll fade-ins (option C) are still optional.
 
 ### What changed since the pause (2026-10-23); check these pages before restyling them
 - **Rules (AGENTS.md "Final sprint amendment", 2026-11-19), which REPLACE sections 6 and 7b on these points:**
