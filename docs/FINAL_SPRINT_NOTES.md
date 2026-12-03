@@ -12,10 +12,55 @@
 > - `docs/final sprint/CHANGES13_HomepageFixes.md`: after the deadline, the new title, caption and source (EN + Gemini Khmer), and the three home-page boxes merged into one.
 > - Also: `README.md` (eight sections, a living document) and `docs/database.md` (the live database's definitions).
 
+## Q&A PREP + LAST STRETCH chat: start here (written Thu 2026-12-03, 20:40)
+
+**Why this chat exists:** the UX/UI Part 2 chat is paused so the student can prepare for the Q&A and tidy up. The student will go back to the Part 2 chat afterwards (its state: `docs/UI-UX overhaul/OVERHAUL_NOTES_2.md` section 4, the latest rows first). **Do not touch the UX/UI Part 2 work in this chat** (the prototype lives outside the repo in `../Week14/UX_UI_Part2.md/Prototype/`; no repo code has changed for Part 2).
+
+**Dates (checked against the calendar):** today is Thu 2026-12-03. **Fri 2026-12-04 = the Q&A** (five minutes, one on one) **and the two Show Your Archive replies are due.** Dec 4 is a FRIDAY (older notes said Thursday; corrected).
+
+**Git (2026-12-03):** on `experiment`, **11 commits ahead of `main`** (the real entry data, the home-page fixes, all of UX/UI Part 1, the Part 2 handoff). Uncommitted: only `docs/FINAL_SPRINT_NOTES.md` and `docs/UI-UX overhaul/OVERHAUL_NOTES_2.md` (notes). **The student chose to merge only after Part 2**, so the live site (Vercel deploys `main`) still shows the pre-Part-1 look and the OLD entry descriptions. The instructor may look at the live site around the Q&A; say this once, the decision is the student's.
+
+### 1. Q&A prep (first)
+**PROGRESS (2026-12-03, Q&A chat):**
+- **Grades (student, 2026-12-03):** everything due on Nov 22 is already GRADED, the demo video included. The video is no longer open. The Show Your Archive post DID include the video link. Only the Dec 4 items are ungraded: the Q&A and the two replies.
+- **Q&A study sheet written:** `../Week14/QandA_Prep.md` (outside the repo). It covers the three questions, the likely follow-ups, a practice list, and the suggested commit `9ffc7da` (B1) with `a192b50` as a backup. The quiz was SKIPPED (the student had no time).
+- **Show Your Archive replies (2026-12-04):** drafted with Claude in Chrome (it read each classmate's site and video transcript; look-and-click only) from the prompts in `../Week14/ShowYourArchive_Replies.md`. The student chose Option B for both. Claude Code added an explicit "I'd change" to each, as the brief requires, and the student checks both reported bugs before posting.
+- **Q&A PREP + REPLIES CHAT DONE (2026-12-04).** Nothing graded is left. The rest of the last stretch is optional (the take-down, test entries/B2, README checklist, Supabase, the merge after Part 2). **Next: the student returns to the UX/UI Part 2 chat** (`docs/UI-UX overhaul/OVERHAUL_NOTES_2.md` section 4; next step there: the student's test report on the luxury-mode prototype).
+The three questions (from `../Week13/Course Final/FinalCapstone.md` / `How_Final_Is_Graded.md`): **(a) where published-only is enforced, (b) what a policy does, (c) what the student changed in an AI-assisted commit.** A weak Q&A puts the capstone on hold for an AI-use review, so the goal is that the student can explain it in their own words, not recite a script. Quiz them; let them answer first; correct gently.
+- Where the answers live: `README.md` sections 3 (How it works) and 4 (Security decisions); `docs/database.md` (the real policies and functions, from the live export); `docs/sprint 3/CHANGES9_TheGate.md` (the Lab 10 gate: `status`, the select / insert / update policies, `is_reviewer()`, `review_entry()`); `docs/sprint 3/CHANGES10_ReviewQueue.md`; `docs/final sprint/CHANGES12_ReviewerTakeDown.md`; the code: `app/page.js` and `app/browse/page.js` (`.eq('status', 'published')` = politeness for a logged-in owner), the RLS select policy (the real gate: published, or your own, or a reviewer), `app/review/page.js` (server-side `rpc('is_reviewer')` before any query).
+- (c) needs ONE commit the student picks and can defend line by line (`git log --oneline` on `main`; their commits end "(AI-assisted)"). Help them choose one they understand well and walk through its diff (`git show <hash>`). Candidates worth considering: the B1 fix (a returned entry always re-queues, `utils/updateEntry.js`), the language toggle, the reviewer take-down. The student decides.
+- Also useful: the "AI got it wrong" stories in README section 5 (the Sprint 2 `UPDATE ... WHERE contributor IS NULL` that credited all 17 rows, etc.).
+
+### 2. Last stretch (the student's order; ask which first)
+1. **Take down "Lab11 part 4"** (the published test entry): as the reviewer (archive.test.two), open the entry's page, RETURN. Then update README section 8 (line ~272) and `docs/final sprint/CHANGES13_RealEntryData.md` "Still open".
+2. **Old test entries + B2:** the old pending test entries in the queue, and the B2 screenshot photo (a console screenshot showing an email and a password) still in Storage bucket `photos`. If cleaned: delete rows by EXACT id only (never a broad WHERE; SQL the student runs by hand), and remove the Storage file by hand (deleting a row leaves its photo). The student has chosen to leave these before; ask.
+3. **Show Your Archive: two replies to classmates, due Fri Dec 4.** The student may want Claude in Chrome to look at classmates' live archives. Fine for READING a public site (browse, search, screenshots) to write an honest reply. Do NOT run console attacks, submit forms or create accounts on a classmate's site without their consent. Never put a classmate's URL or name into a repo file (the repo is public); drafts stay in chat or in a Week folder. The replies are the student's voice.
+4. **README section 8 checklist lines that are stale or open:** "Posted in the Show Your Archive discussion: NOT YET" (the post IS up, 2026-11-28), "Reflection pasted in the Canvas submission: NOT YET" (submitted 2026-11-22; confirm with the student), "Supabase project restored and awake on (date)", "Demo video link opens in a private window" (resubmission pending), the two "after the merge" live checks, "Q&A slot booked: yes, December 4" (add the time if the student wants). Change only what the student confirms.
+5. **Supabase awake** before and during grading (open the dashboard; restore if paused).
+6. ~~Demo video resubmission~~ NOT NEEDED: the video was graded (student, 2026-12-03).
+7. **The merge** (student's call, see Git above) and a quick live check afterwards (phone width, console).
+8. Commit the notes (the student commits; style `Final sprint, Week 14: ... (AI-assisted)`).
+
+### Rules (unchanged)
+AGENTS.md (final-sprint amendment last); short answers; exact numbered test steps with pass/fail, and say whether a step changes data; SQL is run by the student by hand (exact ids, `begin`/`commit`); no keys, passwords, emails or classmates' URLs in any repo file; Khmer only from the student or a Gemini draft they correct; never `next build` while the student's dev server runs on 3000; never open `../Week8/Gemini_models_from_API_keys.md`. Update this file as things land.
+
+### Opening message for the new chat
+```
+Q&A prep and the last stretch for my Khmer Living Archive. My Q&A is tomorrow, Fri Dec 4, and my two
+Show Your Archive replies are due the same day. Read AGENTS.md (its last section is the final-sprint
+amendment), then docs/FINAL_SPRINT_NOTES.md section "Q&A PREP + LAST STRETCH chat: start here" FIRST,
+then check `git status` and `git log --oneline -5`. docs/PROJECT_NOTES.md is history; read it only where needed.
+Start with Q&A prep: quiz me on the three questions (where published-only is enforced, what a policy does,
+what I changed in an AI-assisted commit) and help me pick the commit I'll defend. Then the last stretch
+(take down "Lab11 part 4", the replies, README checklist lines, anything else I forgot).
+Do NOT touch the UX/UI Part 2 work; it continues in another chat.
+Working agreement: short answers, exact test steps, I run all SQL and commits myself.
+```
+
 ## REMIND THE STUDENT (asked for 2026-11-28, Saturday): DELIVERED 2026-11-28
 
 **The student's answers (2026-11-28):**
-- Show Your Archive: the student's own post is up. **The two replies are now due Thu Dec 4** (a new date from the instructor).
+- Show Your Archive: the student's own post is up. **The two replies are now due Fri Dec 4** (a new date from the instructor).
 - Video: the student met the instructor on Fri 2026-11-27. **The student may resubmit the video once the recording problem is fixed.** No new date was given.
 - Q&A prep: later, after the UX/UI work.
 - The merge to `main`: **the student will merge after the UX/UI continuation (Part 1) is finished**, not before. `experiment` is 4 commits ahead of `main`. Don't raise it again until Part 1 is done. The "Lab11 part 4" take-down is still open.
@@ -33,7 +78,9 @@ The list as first written:
 
 **Part 1 is finished and committed** (`b260410`). **Part 2 starts in a new chat. Its handoff and opening message are `docs/UI-UX overhaul/OVERHAUL_NOTES_2.md` section 0 and section 5.** The new chat begins with discussion and ideation (the student's list is "barebone"), with no code until a plan is agreed.
 - Git: `experiment` is 10 commits ahead of `main`. **The student will merge after Part 2**, so the live site still shows the old look and the old entry text (see OVERHAUL_NOTES_2 section 0 for the caveat to mention once).
-- Still open outside the UX/UI work: Q&A prep and the two Show Your Archive replies (both Thu Dec 4), the video resubmission (no date), taking down "Lab11 part 4".
+- Still open outside the UX/UI work: Q&A prep and the two Show Your Archive replies (both Fri Dec 4), the video resubmission (no date), taking down "Lab11 part 4".
+- **2026-11-30: the Part 2 chat opened (orientation only).** The student's own sorting of the wish list is `../Week14/UX_UI_Part2.md/UXUI_Part2_Plan.md` (a folder, with the Gemini-enhanced images); the about page + spinning galaxy is scrapped. Progress is tracked in `OVERHAUL_NOTES_2.md` section 4.
+- **2026-12-01, 01:30 (stopped for the night):** split archive and the about page are scrapped. The river background is being prototyped OUTSIDE the repo (`../Week14/UX_UI_Part2.md/Prototype/`): the Gemini Flow video looped and upscaled 2x with Real-ESRGAN, plus CSS effects. Next: the river shimmer, then a moon-gate "arch window" placement on the home page; then the audit and the Week 12 prompt. Nothing in the repo's code has changed in Part 2 yet; only these notes. Remember the Q&A and the two replies are Fri Dec 4.
 
 ## UX/UI chat: start here (written 2026-11-27; Part 1 is now finished)
 
