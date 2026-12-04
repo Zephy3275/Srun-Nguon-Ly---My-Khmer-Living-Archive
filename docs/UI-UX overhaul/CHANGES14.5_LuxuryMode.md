@@ -141,4 +141,37 @@ Nothing in phase A loads these files yet. The largest is 8 MB, far under GitHub'
 - No console errors or warnings, and a clean server log. The screenshot shows the garden mid-clip with SKIP in the corner.
 - **Not checked by the AI:** how it feels by eye (the moment the page appears behind the fade).
 
+**Student test: PASSED (2026-12-04, localhost):** the intro plays when luxury is turned on, the page loads under it, and SKIP works. The change from the plan (a signal instead of a note) was accepted.
+
+## Phase E: login and sign-up (2026-12-04)
+
+**What a visitor sees (luxury mode only; normal mode is unchanged):**
+- **The backdrop:** on /login and /signup, the night-gate painting (the gate clip's first frame) fills the window behind the heading and the glass form, under a navy shading, with a very slow zoom (30 s in, 30 s out).
+- **Passing through the gate:** after a SUCCESSFUL log in or sign up, the gate clip fades in over that same picture (0.6 s, same shading). It then plays, and the shading lifts as the camera passes through the gate into the garden. Meanwhile the site goes home underneath as it always did, and the home page appears when the clip fades. SKIP and Escape work as in the intro.
+- **A failed log in or sign up:** the form's error, exactly as before, and no clip. (The forms return before the new line.)
+- **Reduced motion:** the still stands without the zoom, and a successful log in goes straight home with no clip.
+
+**How it works:**
+- `components/GateBackdrop.js` (new, server): one decorative `<div>`, a fixed layer behind the page (above the night sky). The look is in `globals.css` (`.lux-gate-backdrop`: the still and the slow zoom in `::before`, the shading in `::after`).
+- `app/login/page.js`, `app/signup/page.js`: read `getLux()` and show `<GateBackdrop />` in luxury mode.
+- `components/GateIntro.js`:
+  - A new exported helper, `passThroughGate()`, sends the gate signal with `pass: true`, but only when the page is in luxury mode (`<body class="lux">`).
+  - The pass-through version fades in over the still with a matching shade (`.lux-intro.pass`, `.lux-intro-shade`). It starts the clip after 0.6 s and lifts the shade (`.bright`, 1.6 s).
+  - The plain intro from phase D is unchanged.
+- `components/LoginForm.js`, `components/SignupForm.js`: one import and one line each, `passThroughGate()`, placed after Supabase reports success and just before the existing `router.push("/")`. Nothing about how logging in or signing up works changed.
+- `app/globals.css`: two shading tokens (`--gate-shade-top`, `--gate-shade-bottom`), the pass-through styles, the backdrop section and its reduced-motion rule.
+
+**AI check (2026-12-04):** throwaway `next dev -p 3100`, stopped afterwards, `.next` deleted; port 3000 was free. Headless Edge was used. **A real log in was NOT done by the AI** (it must not use the student's passwords), so the pass-through was started by sending the same signal the forms send on success.
+
+| Case | Result |
+|---|---|
+| /login, luxury off | No backdrop. The page is not in luxury mode, so `passThroughGate()` does nothing. |
+| /login, luxury on | The backdrop is shown and zooming. Signal: at 0.2 s the clip is fading in (opacity 0.47, shade 1); at 0.9 s it plays and the shade is lifting (0.91); at 2.2 s the shade is 0; then it ends and is removed. |
+| /signup, Khmer | The backdrop is shown and the Khmer labels are readable. |
+| /signup, 390 px | The backdrop is shown; no sideways scroll. |
+| Reduced motion | The backdrop has no zoom, and the signal plays nothing. |
+
+- No console errors or warnings, and a clean server log. Screenshots: the gate behind the login form; the garden after passing through, with SKIP; sign-up in Khmer and on a phone.
+- **Not checked by the AI:** a real successful log in and sign up, and a failed one, in the browser.
+
 **Student test:** PENDING.

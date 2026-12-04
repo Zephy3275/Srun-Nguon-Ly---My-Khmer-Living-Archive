@@ -70,6 +70,8 @@
   --glint-core: #ffffff; /* a glint's bright centre */
   --glint-halo: rgba(255, 250, 220, 0.7); /* and its soft edge */
   --lux-skip-bg: rgba(7, 18, 43, 0.5); /* the SKIP button over the gate clip */
+  --gate-shade-top: rgba(7, 18, 43, 0.35); /* the navy shading over the gate painting, */
+  --gate-shade-bottom: rgba(7, 18, 43, 0.6); /* lighter at the top, darker at the bottom */
 }
 
 /* ---- The night sky (components/NightSky.js) ----
@@ -974,6 +976,66 @@ body.moon-on .lux-river-cover {
   box-shadow: 0 0 16px -6px var(--accent);
 }
 
+/* Passing through after a log in or sign up: the clip fades in over the
+   backdrop's still (0.6s) with the same shading, then the shading lifts
+   (1.6s) as the camera goes through the gate. */
+.lux-intro.pass {
+  animation: lux-intro-in 0.6s ease both;
+}
+
+@keyframes lux-intro-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.lux-intro-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--gate-shade-top), var(--gate-shade-bottom));
+  transition: opacity 1.6s ease;
+}
+
+.lux-intro.bright .lux-intro-shade {
+  opacity: 0;
+}
+
+/* ---- Luxury login and sign-up backdrop (components/GateBackdrop.js) ----
+   The night gate fills the window behind the page (above the night sky),
+   with the navy shading on top and a very slow zoom. */
+.lux-gate-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.lux-gate-backdrop::before,
+.lux-gate-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.lux-gate-backdrop::before {
+  background: center / cover no-repeat url("/lux/gate/gate_still.jpg");
+  animation: gate-slow-zoom 30s ease-in-out infinite alternate;
+}
+
+.lux-gate-backdrop::after {
+  background: linear-gradient(180deg, var(--gate-shade-top), var(--gate-shade-bottom));
+}
+
+@keyframes gate-slow-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
 /* Reduced motion: the switch's knob jumps instead of sliding; the paintings
    change at once (no crossfade) and the moon glow stands still. (The videos
    themselves are not loaded at all then: HeroSlideshow shows their stills.) */
@@ -1000,5 +1062,10 @@ body.moon-on .lux-river-cover {
 
   .lux-river-cover {
     transition: none;
+  }
+
+  /* The gate backdrop stands still. */
+  .lux-gate-backdrop::before {
+    animation: none;
   }
 }

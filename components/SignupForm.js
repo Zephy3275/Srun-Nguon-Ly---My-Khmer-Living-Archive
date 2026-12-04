@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "../utils/supabase/client.js";
 import Loader from "./Loader.js";
+import { passThroughGate } from "./GateIntro.js";
 import { sentenceCase, t } from "../utils/strings.js";
 
 const styles = {
@@ -107,6 +108,8 @@ export default function SignupForm({ lang }) {
     if (data.session) {
       // A session is returned only when email confirmation is disabled,
       // which is how this project is configured. Log straight in.
+      // Luxury mode only: the gate clip plays over the screen while we go home.
+      passThroughGate();
       router.push("/");
       router.refresh();
       return;
