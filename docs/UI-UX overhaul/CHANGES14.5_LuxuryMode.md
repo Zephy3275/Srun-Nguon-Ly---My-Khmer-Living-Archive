@@ -174,4 +174,43 @@ Nothing in phase A loads these files yet. The largest is 8 MB, far under GitHub'
 - No console errors or warnings, and a clean server log. Screenshots: the gate behind the login form; the garden after passing through, with SKIP; sign-up in Khmer and on a phone.
 - **Not checked by the AI:** a real successful log in and sign up, and a failed one, in the browser.
 
+**Student test: PASSED (2026-12-04, localhost):** the gate backdrop and the clip work as in the prototype; a wrong log in shows the normal error with no clip; a real log in plays the clip and lands home.
+
+## Phase F: the zodiac banners (2026-12-04)
+
+**What a visitor sees (luxury mode only; normal mode keeps the painted strips):**
+- On Browse and Contribute, the banner becomes the tall Chinese zodiac wheel (40% of the window width, at least 220 px; the bottom fades into the page) and it slowly turns. The moon in the middle stays still with a soft pale pulse.
+- Under the banner, at the right, are two small choices in the same pill style as PLAY | PAUSE:
+  - **WHOLE WHEEL | RINGS ONLY:** all three rings turn together, or only the two rings of characters turn, in opposite directions, while the animals stay upright.
+  - **SLOW | FAST:** one turn in 3 minutes or 1 minute.
+  - The defaults are WHOLE WHEEL and SLOW. The browser remembers the choices (`lux-zw`, `lux-zs`), and they are the same on both pages.
+- **Reduced motion:** the wheel and the moon stand still, and the choices are hidden.
+- **Placement (the AI's choice, delegated by the student):** under the banner, at the right of the page's widest column. That is close to the wheel without covering the painting or its faded edge.
+
+**How it works:**
+- `components/ZodiacBanner.js` (new, client):
+  - The still picture (`zodiac_base.webp`, shrunk in phase A), with the three ring layers on top in a square measured on the painting (centre 1376, 766; outer ring radius 747 px of 2752 x 1536).
+  - The two choices are buttons with `aria-pressed`, grouped and labelled LX15 / LX16, with words LX11 to LX14.
+  - The spin speed is a CSS variable (`--zspeed`).
+- `components/PageBanner.js`: with `lux` on it returns the zodiac banner, otherwise exactly what it drew before. `app/browse/page.js`, `app/contribute/page.js`: read `getLux()` and pass `lux` and `lang`.
+- `app/globals.css`: two glow tokens and the "Luxury zodiac banner" section.
+  - The picture covers the banner with CSS alone: `width: max(100%, banner height x 2752 / 1536)`, centred.
+  - The spin keyframes; the moon reuses the hero's `moon-breathe`.
+  - The reduced-motion rules.
+- **A bug found and fixed in the AI check:** the first reduced-motion rule used shorter selectors than the spin rules. A media query adds no weight, so the spin rules won and the wheel kept turning under reduced motion. The reduced-motion selectors now repeat the spin rules exactly. The earlier phases' reduced-motion rules were checked too: they already match.
+
+**AI check (2026-12-04):** throwaway `next dev -p 3100`, stopped afterwards, `.next` deleted; port 3000 was free. Headless Edge was used.
+
+| Case | Result |
+|---|---|
+| Luxury off (Browse, Contribute) | The painted banners, unchanged. |
+| 1536x730 | The banner is 1536x614 and the picture covers it. WHOLE WHEEL and SLOW are pressed by default. The wheel turned 6.0 degrees in 3 s (expected 6 at 180 s per turn). |
+| RINGS ONLY + FAST, clicked | In 3 s the inner ring turned +18.1 degrees (expected 18), the outer ring -12.9 (expected -12.9 at 1.4 x 60 s), and the animals 0. Saved as `rings` / `fast`. A reload keeps both choices. |
+| Contribute, Khmer | The choices read កង់ទាំងមូល \| រង្វង់ប៉ុណ្ណោះ and យឺត \| លឿន, with Khmer group labels. |
+| 390 px phone | The banner is 390x220 and covered. The choices fit in one row; no sideways scroll. |
+| Reduced motion (both spin styles, after the fix) | No animation on the wheel, the rings or the moon; no choices shown. |
+
+- No console errors or warnings, and a clean server log. The screenshots show the wheel and the pills under it; in RINGS ONLY the character rings have moved and the animals are upright.
+- **Not checked by the AI:** how the turning feels by eye at both speeds.
+
 **Student test:** PENDING.

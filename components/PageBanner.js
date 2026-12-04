@@ -8,6 +8,10 @@
 // phone shows the middle, around the moon) or more than 300px. Its bottom edge
 // fades into the page, like the hero, so there is no hard line. A phone
 // downloads the small copy (about 10 KB), a wide screen the large one (20-30 KB).
+//
+// In LUXURY mode (`lux`, from the "lux" cookie) it is the turning zodiac wheel
+// instead (ZodiacBanner), in a taller banner. Off, nothing here changes.
+import ZodiacBanner from "./ZodiacBanner.js";
 
 const fade = "linear-gradient(180deg, black 72%, transparent 100%)";
 
@@ -23,7 +27,8 @@ const styles = {
   },
 };
 
-export default function PageBanner({ name }) {
+export default function PageBanner({ name, lux, lang }) {
+  if (lux) return <ZodiacBanner lang={lang} />;
   return (
     <img
       src={`/banner-${name}-2000.webp`}

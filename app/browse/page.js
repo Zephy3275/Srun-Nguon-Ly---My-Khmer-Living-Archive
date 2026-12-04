@@ -1,5 +1,6 @@
 import { createClient } from "../../utils/supabase/server.js";
 import { getLang } from "../../utils/lang.js";
+import { getLux } from "../../utils/lux.js";
 import { archive, t } from "../../utils/strings.js";
 import PageBanner from "../../components/PageBanner.js";
 import PageHeading from "../../components/PageHeading.js";
@@ -38,10 +39,11 @@ export default async function Browse() {
     .order("created_at", { ascending: false });
   const entries = data ?? [];
   const lang = await getLang();
+  const lux = await getLux(); // LUXURY mode: the zodiac wheel banner
 
   return (
     <>
-      <PageBanner name="browse" />
+      <PageBanner name="browse" lux={lux} lang={lang} />
       <main style={styles.wrap}>
         <PageHeading
           back={{ href: "/", label: t(lang, "P1") }}

@@ -72,6 +72,8 @@
   --lux-skip-bg: rgba(7, 18, 43, 0.5); /* the SKIP button over the gate clip */
   --gate-shade-top: rgba(7, 18, 43, 0.35); /* the navy shading over the gate painting, */
   --gate-shade-bottom: rgba(7, 18, 43, 0.6); /* lighter at the top, darker at the bottom */
+  --zodiac-glow-core: rgba(220, 235, 255, 0.45); /* the pale pulse over the zodiac's moon */
+  --zodiac-glow-mid: rgba(200, 225, 255, 0.22);
 }
 
 /* ---- The night sky (components/NightSky.js) ----
@@ -1036,6 +1038,107 @@ body.moon-on .lux-river-cover {
   }
 }
 
+/* ---- Luxury zodiac banner (components/ZodiacBanner.js; Browse, Contribute) ----
+   A tall banner (40% of the window width, at least 220px) whose bottom fades
+   into the page like the painted strips. The zodiac picture covers it like a
+   photo would: as wide as the banner, or wider on a phone so it is never
+   shorter than the banner (2752 x 1536 is the picture's shape), centred. */
+.lux-zodiac-banner {
+  position: relative;
+  width: 100%;
+  height: max(220px, 40vw);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, black 72%, transparent 100%);
+  mask-image: linear-gradient(180deg, black 72%, transparent 100%);
+}
+
+.lux-zodiac {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: max(100%, calc(max(220px, 40vw) * 2752 / 1536));
+  aspect-ratio: 2752 / 1536;
+}
+
+.lux-zodiac img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The wheel's square, measured on the picture: its centre is at (1376, 766)
+   and the outer ring line has a radius of 747px, so the square is 1494px wide
+   from x 629 and y 19 (in %, below). The three ring layers fill it. */
+.lux-zodiac-wheel {
+  position: absolute;
+  left: 22.856%;
+  top: 1.237%;
+  width: 54.288%;
+  height: 97.266%;
+}
+
+@keyframes zodiac-cw {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes zodiac-ccw {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+/* WHOLE WHEEL: all three rings turn together. RINGS ONLY: the two rings of
+   characters turn opposite ways (the outer one a little slower), the animals
+   stay upright. --zspeed is one turn: 180s (SLOW) or 60s (FAST). */
+.lux-zodiac.spin-whole .lux-zodiac-wheel {
+  animation: zodiac-cw var(--zspeed, 180s) linear infinite;
+}
+
+.lux-zodiac.spin-rings .ring-inner {
+  animation: zodiac-cw var(--zspeed, 180s) linear infinite;
+}
+
+.lux-zodiac.spin-rings .ring-outer {
+  animation: zodiac-ccw calc(var(--zspeed, 180s) * 1.4) linear infinite;
+}
+
+/* The moon in the middle: still, with a soft pale pulse (the hero's breathing). */
+.lux-zodiac-moon {
+  position: absolute;
+  left: 50%;
+  top: 49.87%;
+  width: 34%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  background: radial-gradient(circle, var(--zodiac-glow-core) 0%, var(--zodiac-glow-mid) 34%, transparent 62%);
+  animation: moon-breathe 5s ease-in-out infinite;
+}
+
+/* The two choices under the banner, at the right of the page's widest column,
+   in the same small pill style as PLAY | PAUSE. */
+.lux-zodiac-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  max-width: 1080px;
+  margin: -6px auto 0;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+.lux-zodiac-controls .lux-auto {
+  margin-left: 0;
+}
+
 /* Reduced motion: the switch's knob jumps instead of sliding; the paintings
    change at once (no crossfade) and the moon glow stands still. (The videos
    themselves are not loaded at all then: HeroSlideshow shows their stills.) */
@@ -1066,6 +1169,16 @@ body.moon-on .lux-river-cover {
 
   /* The gate backdrop stands still. */
   .lux-gate-backdrop::before {
+    animation: none;
+  }
+
+  /* The zodiac wheel and its moon stand still (the choices are hidden). The
+     selectors repeat the spin rules exactly: a media query adds no weight, so
+     a shorter selector here would lose to them and the wheel would still turn. */
+  .lux-zodiac.spin-whole .lux-zodiac-wheel,
+  .lux-zodiac.spin-rings .ring-inner,
+  .lux-zodiac.spin-rings .ring-outer,
+  .lux-zodiac-moon {
     animation: none;
   }
 }
