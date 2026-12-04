@@ -213,4 +213,25 @@ Nothing in phase A loads these files yet. The largest is 8 MB, far under GitHub'
 - No console errors or warnings, and a clean server log. The screenshots show the wheel and the pills under it; in RINGS ONLY the character rings have moved and the animals are upright.
 - **Not checked by the AI:** how the turning feels by eye at both speeds.
 
-**Student test:** PENDING.
+**Student test: PASSED (2026-12-05, localhost):** the zodiac spins as in the prototype, both choices work, and it shows only when luxury is on.
+
+## Phase G: checks and docs (2026-12-05)
+
+**Before starting:** the student's laptop ran out of battery and had to be restarted. Checked afterwards: the working tree is clean, `experiment` = `origin/experiment` (all six phase commits are pushed), `git fsck` found no damage, and all 16 files in `public/lux/` are there.
+
+**The full pass (AI, throwaway `next dev -p 3100`, stopped afterwards, `.next` deleted; port 3000 was free):**
+- **125 page loads.** Every logged-out page (`/`, `/browse`, an entry, its edit page, `/contribute`, `/my-entries`, `/review`, `/login`, `/signup`, an unknown page) in all three language modes, with luxury on and off, at 1280 and at 390 px wide, plus the reduced-motion pages.
+- **On every load:** no sideways scroll, the right `lux` class and `<html lang>`, and no console errors, warnings or failed requests (the unknown page's 404 aside).
+- **Reduced motion, luxury on** (home, Browse, Contribute, login, sign-up): no luxury video has a source, and the browser reports 0 running animations in the luxury parts. (A first scan listed the river glints as animated; they are `display: none`, so nothing runs: confirmed with `document.getAnimations()`.)
+- **Not covered by the AI:** the logged-in pages with luxury on (MY ENTRIES, Review; they keep the normal look apart from the header switch), and a real phone.
+
+**Secret scan:** every line added since `47c584b` (the Part 2 handoff), the media aside: no key, token, project URL or password pattern.
+
+**README updated:**
+- **Section 1:** visitors can turn on LUXURY mode.
+- **Section 2:** a new "simple by default, richer by choice" item (what luxury mode adds, the `lux` cookie, still pictures under reduced motion). Also when its videos load and the smaller river video for phones, the 2026-12-05 phone check, and 185 interface strings (all with Khmer; was 167).
+- **Section 3:** luxury mode is front end only, with `utils/lux.js`, `public/lux/` and this changelog.
+- **Section 5:** four rows (Gemini remakes and the zodiac picture; Gemini Flow clips; Claude Code's prototype, loop, upscale, zodiac cut and the six-step build; Gemini 4 Neon's Khmer for the new strings, used as drafted). Two new "AI got it wrong" items: the zodiac kept turning under reduced motion, and the count and footer were unreadable on the river.
+- **Section 6:** credits for every luxury picture and clip, with the student's sources (Adobe Stock for the night gate; AIMIRCG and Behance originals remade by Gemini; the zodiac made by Gemini) and the laptop tools (ffmpeg, Real-ESRGAN). **UNSURE:** the names of the original artists on AIMIRCG and Behance are not recorded.
+
+**Luxury mode is DONE (phases A to G).** What is left is the student's call: the merge of `experiment` into `main` (Vercel deploys `main`, so none of Part 1 or Part 2 is live until then), and a look at the live site afterwards.

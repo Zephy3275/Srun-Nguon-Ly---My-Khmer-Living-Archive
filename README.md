@@ -13,7 +13,7 @@ An archive of mooncakes in English and Khmer, open to contributors: anyone with 
 - a description in both languages.
 
 What people can do:
-- **Visitors** browse and search the collection in either language, and choose to see the site in English and Khmer together, English only or Khmer only.
+- **Visitors** browse and search the collection in either language, and choose to see the site in English and Khmer together, English only or Khmer only. They can also turn on LUXURY mode, a richer look with moving paintings (section 2).
 - **Contributors** make an account and add an entry with a photo. It stays hidden until a reviewer publishes it.
 - **The reviewer** publishes or returns new entries from a review queue.
 
@@ -25,19 +25,25 @@ Anyone in Cambodia who is curious about mooncakes and the Khmer and Chinese trad
 
 What I did for them:
 - **Khmer first.**
-  - A switch in the header sets the whole interface to English and Khmer together (the default), English only, or Khmer only. Every interface string, 167 in all, has a Khmer version (`utils/strings.js`). The choice is kept in a `lang` cookie, which holds only the language.
+  - A switch in the header sets the whole interface to English and Khmer together (the default), English only, or Khmer only. Every interface string, 185 in all, has a Khmer version (`utils/strings.js`). The choice is kept in a `lang` cookie, which holds only the language.
   - In Khmer-only mode an entry shows its Khmer title and description, and falls back to English when an entry has none.
   - Khmer text is marked `lang="km"`, the page's `<html lang>` follows the mode, and Khmer gets its own fonts (Noto Sans Khmer, Noto Serif Khmer), no letter spacing and taller headings.
   - Search matches Khmer as well as English, and the "no match" message is in both languages.
   - The database's length limits count characters and do not check letters, so Khmer text is never rejected for being Khmer.
   - The Khmer fields on the add-entry form are optional. After a classmate tested the form, I saw that requiring them meant a contributor who doesn't know Khmer could not post at all.
-- **Phones.** Every main page was checked at 390 px wide in all three language modes, logged out, as a contributor and as the reviewer: no sideways scrolling, and the header wraps.
+- **Phones.** Every main page was checked at 390 px wide in all three language modes, logged out, as a contributor and as the reviewer: no sideways scrolling, and the header wraps. Luxury mode was checked the same way, logged out, on 2026-12-05.
 - **Easy to read, calm to look at.**
   - Every text colour was checked for contrast with a script. Inside cards, panels and the header, all text is at 4.5:1 or better (the WCAG AA level). Text that sits straight on the night sky could drop to about 3.4:1 when a bright cloud drifts behind it, so every letter has a soft dark glow just around it. The contrast formula cannot measure a glow, so that part was checked by eye on screenshots, not by numbers. (A darker band behind the whole page passed the numbers, but made the site too gloomy, so I chose the glow.)
   - The moving parts (twinkling stars, drifting mist, cards that lift on hover) stand still for visitors whose phone or computer asks for reduced motion.
+- **A simple site by default, a richer one by choice.**
+  - A LUXURY switch in the header turns on luxury mode. It is off by default, because the plain site is easier on slow phones and on people who don't like moving pictures.
+  - Luxury mode adds a slideshow of three living paintings on the home page (with PLAY / PAUSE), a river painting that flows behind the home page as you scroll, a turning Chinese zodiac wheel on Browse and Add an entry (visitors choose the spin style and speed), the night moon gate behind the login and sign-up forms, and a short clip through that gate when the mode is turned on and after logging in or signing up.
+  - The choice is kept in a `lux` cookie, which holds only "on" or "off".
+  - Visitors whose phone or computer asks for reduced motion get still pictures in luxury mode: no videos, no turning, no clips.
 - **Slow connections.**
   - The big hero picture and the two page banners (Browse, Add an entry) each come in two sizes (900 and 2000 px wide), and the browser picks the one that fits its screen.
   - Photos are limited to 5 MB.
+  - Luxury mode's videos load only when it is on: each slideshow painting when it is first shown, the river a moment after the home page opens, the gate clip when it plays. A phone gets the smaller river video (1440 px wide instead of 3K).
   - The pages are built on the server, so the entries arrive with the page.
 - **Dates in Phnom Penh time.** The review queue shows dates in Phnom Penh time (UTC+7), not UTC.
 - **Sources are named.**
@@ -49,6 +55,7 @@ What I did for them:
 - **Site:** Next.js 15 (App Router) and React 19, plain JavaScript, hosted on Vercel (deploys the `main` branch).
 - **Accounts, data and photos:** Supabase (email and password login, a Postgres database, a Storage bucket).
 - **Dependencies:** `next`, `react`, `react-dom`, `@supabase/supabase-js`, `@supabase/ssr`. Nothing else.
+- **Luxury mode** is front end only: no database change. The server reads the `lux` cookie (`utils/lux.js`) the same way it reads the language, so each page arrives already in the right mode. Its pictures and videos are in `public/lux/`. Details: `docs/UI-UX overhaul/CHANGES14.5_LuxuryMode.md`.
 - **Pages:**
   - `/`: home, published entries.
   - `/browse`: all published entries, with search.
@@ -189,6 +196,10 @@ I used AI for almost all of the code, and I say so plainly. The model names are 
 | Nov 26 (after the deadline) | Gemini 4 Neon | Translated the nine new descriptions into Khmer | I also tried Google Translate; Claude compared the two, and I chose Gemini's and changed four words |
 | Nov 28 to 29 (after the deadline) | Claude Code, Claude Opus 5.5 | Finished the design overhaul started in Week 8: the wider layout and one-row header, the gold key-fret border, arch photo frames, the glass panels, the gold focus glow, the 404 page, the page banners, the night sky that stays behind every page (twinkling stars, drifting mist, clouds that scroll past), the new look for the review queue and MY ENTRIES, and a contrast and phone check | I chose between the options it gave me, tested every step and asked for changes (the twinkle and clouds were too faint, a line showed across the screen, the EDIT border was too dim). The Khmer for the 404 page is mine. |
 | Nov 29 (after the deadline) | Gemini, in Antigravity | Two designs for a mooncake-mould emblem, from a brief Claude wrote | Dropped: they looked like a generic mandala. Claude drew the emblem in code instead. |
+| Nov 30 to Dec 5 (after the deadline) | Gemini | Made better versions of two pictures I had found (Inspiration 7 and Inspiration 10), and made the Chinese zodiac picture | Kept; the originals are credited in section 6 |
+| Nov 30 to Dec 5 (after the deadline) | Gemini Flow | Turned four pictures into short moving clips: the hero painting, Inspiration 7, Inspiration 10 (the river) and the night gate | Kept all four; the gate clip was sped up to 4 seconds. Flow could not make the zodiac do a full turn, so I dropped Flow for it. |
+| Nov 30 to Dec 5 (after the deadline) | Claude Code, Claude Opus 5.5 | Built a throwaway prototype page outside the repo to try my ideas; made the river clip loop without a jump (ffmpeg) and sharpened it with Real-ESRGAN; cut the zodiac picture into rings so it can turn; then built luxury mode into the site in six steps, each with its own check | I chose between the options it gave me, tested each step and asked for changes. Mouse movement effects made me dizzy, so they were dropped. One PAUSE button whose word flipped was confusing, so it became two buttons, PLAY and PAUSE. |
+| Dec 4 (after the deadline) | Gemini 4 Neon | Drafted the Khmer for luxury mode's 16 new strings and the language switch's label | Used as Gemini drafted it |
 
 **The Khmer, honestly:**
 - The nine entries' Khmer descriptions were translated by Gemini 4 Neon on Nov 26, replacing Claude's Week 4 translation. I chose it over Google Translate's and changed four words.
@@ -205,6 +216,8 @@ I used AI for almost all of the code, and I say so plainly. The model names are 
 - **A wrong model name.** Gemini's translated file said it was from "Gemini 3.1 Pro". It was Gemini 4 Neon.
 - **A line across the screen.** The clouds in the new night sky repeat down the page in tiles. One cloud sat so low that the browser cut it off at the tile's edge, which drew a straight line across the screen. I spotted it while testing, and the AI fixed it by keeping every cloud inside its tile.
 - **Pretty, but harder to read.** The brighter sky and clouds made some text that sits straight on the sky fall below the contrast it needs. The AI caught this in its own contrast check (calculated), before I had noticed. Its first fix, a dark band behind the content, made the whole site gloomy and I rejected it. The second, a soft dark glow around the letters, kept the bright sky.
+- **Still did not mean still.** In luxury mode, the zodiac wheel kept turning for visitors who ask for reduced motion: the AI's "stand still" rule was weaker than its own spin rule. Its own check caught this before I tested, and it was fixed.
+- **Fine with sample text, unreadable with real text.** The prototype used placeholder text, so nobody saw that the entry count and the footer would sit on the brightest part of the river. The AI's check on the real page caught it, and in luxury mode both now sit on glass.
 - **One mistake was mine.** My first console attack used the placeholder id, returned a 400 and proved nothing. I re-ran it with a real id.
 
 **How I checked the work:**
@@ -225,7 +238,15 @@ I used AI for almost all of the code, and I say so plainly. The model names are 
   - the two page banners (`public/banner-browse-*.webp`, `public/banner-contribute-*.webp`), two more versions from the same Antigravity brief, cropped by Claude Code;
   - the mooncake picture in "What is a mooncake?" (`public/about-mooncake.webp`), made in Antigravity and cropped by Claude Code. It is an illustration, not one of the shop's mooncakes;
   - the site icon (`app/icon.png`) and the loading animation (`public/loader-center.png`, `public/loader-rings.png`), made in the Gemini web app.
-- **Drawn in code, not images:** the mooncake-mould emblem, the gold key-fret border, the moon phases and the night sky were written by Claude Code (SVG and CSS).
+- **Luxury mode's pictures and clips** (`public/lux/`):
+  - The night moon gate (behind the login and sign-up forms, and the gate clip): a picture from Adobe Stock, animated with Gemini Flow.
+  - Inspiration 7 (the temple roof with lanterns, a home slideshow painting): originally an image from AIMIRCG, remade by Gemini and animated with Gemini Flow.
+  - The river and the moon (Inspiration 10: the moon slide and the river behind the home page): originally an image from Behance, remade by Gemini, animated with Gemini Flow, looped with ffmpeg and sharpened with Real-ESRGAN.
+  - The living hero: the Week 8 hero painting, animated with Gemini Flow.
+  - The Chinese zodiac wheel: made by Gemini, then cut into turning rings by Claude Code.
+  - The names of the original artists on AIMIRCG and Behance: UNSURE, not recorded yet.
+- **Tools used on my laptop, not part of the site:** ffmpeg (the loops and the 4-second gate clip) and Real-ESRGAN (`realesrgan-ncnn-vulkan`, which sharpened the river clip).
+- **Drawn in code, not images:** the mooncake-mould emblem, the gold key-fret border, the moon phases, the night sky, and luxury mode's moon glows and the shimmer and glints on the river were written by Claude Code (SVG and CSS).
 - **Fonts:** Cormorant Garamond, Jost, Noto Sans Khmer and Noto Serif Khmer, from Google Fonts, loaded with `next/font`.
 - **The starter template and lab guides:** ICT 340, AUPP.
 - **Testers:** two classmates, who tested the live site in Sprints 2 and 3; one also attacked it from the console (not named, because I have not asked them).
