@@ -5,6 +5,7 @@ import {
   Noto_Serif_Khmer,
 } from "next/font/google";
 import "./globals.css";
+import GateIntro from "../components/GateIntro.js";
 import NightSky from "../components/NightSky.js";
 import SiteHeader from "../components/SiteHeader.js";
 import { getLang } from "../utils/lang.js";
@@ -78,6 +79,8 @@ export default async function RootLayout({ children }) {
         <NightSky />
         <SiteHeader lang={lang} lux={lux} />
         {children}
+        {/* Draws nothing until the LUXURY switch is turned on (then the gate clip). */}
+        <GateIntro lang={lang} />
       </body>
     </html>
   );

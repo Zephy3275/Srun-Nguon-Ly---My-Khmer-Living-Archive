@@ -113,4 +113,32 @@ Nothing in phase A loads these files yet. The largest is 8 MB, far under GitHub'
 - **Screenshots:** the moon flowing into the river behind the title; the glass boxes and cards over the river; the bonfire behind the last card; the count pill and the footer strip readable (after the fix).
 - **Not checked by the AI:** smoothness of the glide on the student's laptop (3K video + glass blur is the heaviest part of the site; if it stutters, the first thing to try is the 1440 video everywhere), and a real phone.
 
-**Student test:** skipped by the student's choice (the AI check above stands in for it).
+**Student check (2026-12-04): looks good.** The 3K video is kept as it is (the student: it does not matter much). The two readability fixes were welcome.
+
+## Phase D: the gate intro (2026-12-04)
+
+**What a visitor sees:** the moment they turn LUXURY on, a 4-second clip covers the whole window, header included: the camera passes through a moon gate at night into a blossom garden (Gemini Flow, made from the night-gate painting, Inspiration 6, Adobe Stock; credit in phase G). It then fades away (0.9 s), and the page underneath is already in luxury mode. A SKIP button (LX3, រំលង in Khmer) sits in the bottom right corner; Escape also ends it.
+- It plays ONLY when the switch is turned on: never on a normal visit, a refresh, another page, or when switching off.
+- **Reduced motion:** it never plays; the switch simply turns luxury on.
+
+**How it works:**
+- **One change from the plan:** instead of a note read after the refresh, the switch sends a `lux-intro` signal the moment it is clicked on. The plan's way would have shown the page flash into luxury before the gate appeared.
+- `components/GateIntro.js` (new, client): listens for that signal and plays `/lux/gate/gate_intro_4s.mp4`, with `gate_still.jpg` as its poster, so the first frame shows at once. It moves the keyboard focus to SKIP and ends on the clip's end, SKIP or Escape. If the clip cannot play, it simply ends.
+- `app/layout.js`: renders `<GateIntro>` on every page. It draws nothing until the signal, and the layout keeps it mounted while the page redraws, so the gate stays on screen through the switch.
+- `components/LuxurySwitch.js`: sends the signal when it is turned ON, before setting the cookie and refreshing.
+- `app/globals.css`: a `--lux-skip-bg` token and the "Luxury gate intro" section (`.lux-intro`, `.fade`, `.lux-skip`).
+
+**AI check (2026-12-04):** throwaway `next dev -p 3100`, stopped afterwards, `.next` deleted; port 3000 was free. Headless Edge clicked the real switch.
+
+| Case | Result |
+|---|---|
+| Home | The gate is on screen and playing 0.15 s after the click, with SKIP focused; luxury is not on yet. At 1.75 s the page under it is already in luxury mode (slideshow present). It ends by itself after the clip. |
+| Browse, Khmer | SKIP reads រំលង; clicking it starts the fade at once. |
+| Login | Escape starts the fade. |
+| Every case | A reload with luxury on: no intro. Switching OFF: no intro. |
+| Reduced motion | No intro at all; luxury still turns on. |
+
+- No console errors or warnings, and a clean server log. The screenshot shows the garden mid-clip with SKIP in the corner.
+- **Not checked by the AI:** how it feels by eye (the moment the page appears behind the fade).
+
+**Student test:** PENDING.

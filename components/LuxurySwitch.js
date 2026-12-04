@@ -17,6 +17,9 @@ export default function LuxurySwitch({ lang, lux }) {
   const router = useRouter();
 
   function toggle() {
+    // Turning it ON plays the gate intro (components/GateIntro.js) at once,
+    // while the page redraws in luxury mode behind it.
+    if (!lux) window.dispatchEvent(new Event("lux-intro"));
     document.cookie = `lux=${lux ? "0" : "1"}; path=/; max-age=31536000; samesite=lax`;
     router.refresh();
   }
