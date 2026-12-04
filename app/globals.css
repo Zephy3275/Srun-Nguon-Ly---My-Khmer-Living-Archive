@@ -58,6 +58,12 @@
   --lux-track-on: rgba(242, 198, 95, 0.55); /* the track, on */
   --lux-wash: rgba(242, 198, 95, 0.08); /* a faint gold fill on the pill, on */
   --lux-glow: rgba(242, 198, 95, 0.8); /* the soft glow around the pill, on */
+  /* The luxury hero slideshow. */
+  --lux-arrow-bg: rgba(7, 18, 43, 0.35); /* the faint round arrows on the paintings */
+  --lux-title-shade: rgba(7, 18, 43, 0.5); /* the softer start of the title's shading */
+  --moon-glow-core: rgba(255, 238, 175, 0.5); /* the breathing glow on the moon painting */
+  --moon-glow-mid: rgba(255, 226, 140, 0.28);
+  --moon-glow-edge: rgba(255, 210, 120, 0.1);
 }
 
 /* ---- The night sky (components/NightSky.js) ----
@@ -585,11 +591,210 @@ h2:lang(km) {
   background-color: var(--accent);
 }
 
-/* Reduced motion: the knob jumps instead of sliding. */
+/* ---- Luxury hero slideshow (components/HeroSlideshow.js) ----
+   The banner is 16:9, like the paintings, at every width and zoom (never under
+   340px tall, so a phone crops the sides instead of shrinking it to a strip).
+   Its bottom 30% dissolves into the page, like the normal hero. */
+.lux-hero-stage {
+  position: relative;
+}
+
+.lux-hero-frame {
+  position: relative;
+  width: 100%;
+  height: max(340px, 56.25vw);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, black 70%, transparent 100%);
+  mask-image: linear-gradient(180deg, black 70%, transparent 100%);
+}
+
+/* The paintings sit on top of each other; only the one with "on" shows. The
+   crossfade (1.2s) is switched on only after the first draw ("ready"), so a
+   returning visitor's saved painting appears at once instead of fading in. */
+.lux-slide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.lux-hero-frame.ready .lux-slide {
+  transition: opacity 1.2s ease;
+}
+
+.lux-slide.on {
+  opacity: 1;
+}
+
+.lux-slide video {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+/* The moon painting is sized and placed by the script (the moon centred, the
+   picture covering the whole banner), so it is drawn at exactly that size. */
+.lux-slide video.lux-moon-video {
+  object-fit: fill;
+}
+
+/* A soft glow over the moon that slowly breathes (5s). */
+.lux-moon-glow {
+  position: absolute;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  background: radial-gradient(circle, var(--moon-glow-core) 0%, var(--moon-glow-mid) 34%, var(--moon-glow-edge) 52%, transparent 70%);
+  animation: moon-breathe 5s ease-in-out infinite;
+}
+
+@keyframes moon-breathe {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.07);
+  }
+}
+
+/* The arrows: faint round buttons at both sides, brighter when the mouse is on
+   the banner or the keyboard is on them. */
+.lux-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  translate: 0 -50%;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0 3px;
+  border: 1px solid var(--gold-line);
+  border-radius: 50%;
+  background-color: var(--lux-arrow-bg);
+  color: var(--accent);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.35;
+  transition: opacity 0.3s ease, box-shadow 0.3s ease;
+}
+
+.lux-arrow.prev {
+  left: 18px;
+}
+
+.lux-arrow.next {
+  right: 18px;
+}
+
+.lux-hero-stage:hover .lux-arrow,
+.lux-arrow:focus-visible {
+  opacity: 0.9;
+}
+
+.lux-arrow:hover {
+  box-shadow: 0 0 16px -2px var(--lux-glow);
+}
+
+/* The title block, pulled up over the bottom of the banner by 15% of its height
+   (8.4vw = 15% of 56.25vw), so it covers the same share of the painting at any
+   zoom; at least 110px, as on the normal hero. Its shading starts softer than
+   the normal hero's, so more of the painting shows through. */
+.lux-hero-title {
+  position: relative;
+  z-index: 2;
+  margin-top: calc(-1 * max(110px, 8.4vw));
+  padding: 56px 24px 40px;
+  text-align: center;
+  background: linear-gradient(180deg, transparent 0%, var(--lux-title-shade) 45%, var(--scrim) 78%, transparent 100%);
+}
+
+.lux-hero-inner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* The dots under the title (one per painting; the filled one is on screen)
+   and the PLAY | PAUSE pair beside them. */
+.lux-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.lux-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background-color: transparent;
+  cursor: pointer;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.lux-dot[aria-current="true"] {
+  background-color: var(--accent);
+  box-shadow: 0 0 8px var(--lux-glow);
+}
+
+.lux-auto {
+  display: inline-flex;
+  margin-left: 6px;
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.lux-auto-btn {
+  padding: 3px 10px;
+  border: none;
+  background-color: transparent;
+  color: var(--muted);
+  font: 700 11px var(--font-label);
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.lux-auto-btn + .lux-auto-btn {
+  border-left: 1px solid var(--gold-line);
+}
+
+.lux-auto-btn:hover {
+  color: var(--accent);
+}
+
+/* The chosen one (PLAY while the show moves on by itself, PAUSE while it is
+   stopped): gold letters on a faint gold fill. */
+.lux-auto-btn[aria-pressed="true"] {
+  background-color: var(--lux-track);
+  color: var(--accent);
+}
+
+/* Reduced motion: the switch's knob jumps instead of sliding; the paintings
+   change at once (no crossfade) and the moon glow stands still. (The videos
+   themselves are not loaded at all then: HeroSlideshow shows their stills.) */
 @media (prefers-reduced-motion: reduce) {
   .lux-switch,
   .lux-knob,
-  .lux-knob::after {
+  .lux-knob::after,
+  .lux-hero-frame.ready .lux-slide,
+  .lux-arrow,
+  .lux-dot {
     transition: none;
+  }
+
+  .lux-moon-glow {
+    animation: none;
   }
 }

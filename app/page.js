@@ -6,6 +6,7 @@ import MooncakeEmblem from "../components/MooncakeEmblem.js";
 import MoonPhases from "../components/MoonPhases.js";
 import { createClient } from "../utils/supabase/server.js";
 import { getLang } from "../utils/lang.js";
+import { getLux } from "../utils/lux.js";
 import { archive, t } from "../utils/strings.js";
 
 const styles = {
@@ -110,10 +111,11 @@ export default async function Home() {
     .order("created_at", { ascending: false });
   const entries = data ?? [];
   const lang = await getLang();
+  const lux = await getLux(); // LUXURY mode: the hero becomes a slideshow
 
   return (
     <>
-      <HeroBanner>
+      <HeroBanner lux={lux} lang={lang}>
         <p style={styles.kicker}>{t(lang, "H1")}</p>
         <h1 style={styles.title}>{archive(lang, "name")}</h1>
         <p style={styles.description}>{archive(lang, "description")}</p>

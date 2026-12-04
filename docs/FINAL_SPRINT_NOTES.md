@@ -16,7 +16,7 @@
 
 The first Part 2 chat passed 500k tokens. **Part 2 continues in a NEW chat: its handoff is `docs/UI-UX overhaul/OVERHAUL_NOTES_2.md` section 00, the opening message is in its section 5.** State: the luxury-mode prototype (`../Week14/UX_UI_Part2.md/Prototype/luxury.html`, outside the repo) is approved; next is building it into the real site (phase A). No repo code has changed in Part 2. The Q&A and the two replies were prepared in the Q&A chat (below).
 - **2026-12-04: chat 2 opened (orientation done, nothing built yet).** This is task 8 on the student's list (after Lab 13, the toggle, README + reflection, real entry data, UX/UI Part 1, the Part 2 prototype and testing, Q&A prep). Progress is logged in `OVERHAUL_NOTES_2.md` section 4; this file gets a line when a phase lands.
-- **Phase A (the LUXURY switch + media in `public/lux/`) BUILT and student-tested (PASSED) 2026-12-04.** Next: phase B (hero slideshow). Changelog: `docs/UI-UX overhaul/CHANGES14.5_LuxuryMode.md`. The phases are now A to G (E = login/sign-up still + gate clip after success; F = zodiac banners; G = checks and docs).
+- **Phase A (the LUXURY switch + media in `public/lux/`) BUILT and student-tested (PASSED) 2026-12-04, committed `2e97842`.** Phase B (hero slideshow) BUILT and student-tested (PASSED) 2026-12-04, with PLAY | PAUSE as two buttons. Next: phase C (river background). Changelog: `docs/UI-UX overhaul/CHANGES14.5_LuxuryMode.md`. The phases are now A to G (E = login/sign-up still + gate clip after success; F = zodiac banners; G = checks and docs).
 
 ## Q&A PREP + LAST STRETCH chat: start here (written Thu 2026-12-03, 20:40)
 

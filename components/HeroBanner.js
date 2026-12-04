@@ -13,6 +13,11 @@
 //
 // Two copies of the picture are offered (srcSet): a phone downloads the small one
 // (27 KB), a wide screen the larger one (92 KB). It is decoration, so alt is empty.
+//
+// In LUXURY mode (`lux`, from the "lux" cookie) the whole section is the
+// HeroSlideshow instead: three living paintings in a taller 16:9 banner. Off,
+// nothing here changes.
+import HeroSlideshow from "./HeroSlideshow.js";
 
 const fade = "linear-gradient(180deg, black 70%, transparent 100%)";
 
@@ -37,7 +42,8 @@ const styles = {
   inner: { maxWidth: 720, margin: "0 auto" },
 };
 
-export default function HeroBanner({ children }) {
+export default function HeroBanner({ children, lux, lang }) {
+  if (lux) return <HeroSlideshow lang={lang}>{children}</HeroSlideshow>;
   return (
     <section>
       <img
