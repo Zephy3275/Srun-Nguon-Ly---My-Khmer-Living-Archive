@@ -1,13 +1,15 @@
 import Link from "next/link";
 import AuthHeader from "./AuthHeader.js";
 import LangSwitch from "./LangSwitch.js";
+import LuxurySwitch from "./LuxurySwitch.js";
 import { t } from "../utils/strings.js";
 
 // The bar across the top of every page. It sticks to the top of the window while
 // the page scrolls, so the way around the site is always in reach. Left: the
 // archive's name with the mooncake icon (home). Right: BROWSE, the main action
-// ADD AN ENTRY +, the login/sign-up/sign-out pieces from AuthHeader, and the
-// language switch. `lang` comes from the layout (the "lang" cookie).
+// ADD AN ENTRY +, the login/sign-up/sign-out pieces from AuthHeader, the
+// language switch and the LUXURY switch. `lang` and `lux` come from the layout
+// (the "lang" and "lux" cookies).
 // Link looks (.nav-link, .nav-btn, .btn-filled, .btn-outline) live in globals.css.
 
 const styles = {
@@ -55,7 +57,7 @@ const styles = {
   links: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 },
 };
 
-export default function SiteHeader({ lang }) {
+export default function SiteHeader({ lang, lux }) {
   return (
     <header style={styles.bar}>
       <div style={styles.inner}>
@@ -72,6 +74,7 @@ export default function SiteHeader({ lang }) {
           </Link>
           <AuthHeader lang={lang} />
           <LangSwitch lang={lang} />
+          <LuxurySwitch lang={lang} lux={lux} />
         </nav>
       </div>
       <span aria-hidden="true" style={styles.hairline} />

@@ -244,13 +244,32 @@ export const STRINGS = {
   K15: { en: "Your changes were saved and sent back for review. The entry stays hidden from the public until it is approved. You can follow its progress under MY ENTRIES.", km: "ការកែប្រែរបស់អ្នកត្រូវបានរក្សាទុក និងបញ្ជូនទៅពិនិត្យឡើងវិញ។ ខ្លឹមសារនោះនឹងនៅតែលាក់មិនឱ្យសាធារណជនឃើញ រហូតទាល់តែវាត្រូវបានអនុម័ត។ អ្នកអាចតាមដានដំណើរការរបស់វាបាននៅក្នុងផ្នែក «ធាតុរបស់ខ្ញុំ» (MY ENTRIES)។" },
   K16: { en: "Try another word — every entry can be found by its title or description, in English or Khmer.", km: "សាកល្បងពាក្យផ្សេងទៀត — រាល់ការបញ្ចូលអាចរកបានដោយចំណងជើង ឬការពិពណ៌នារបស់វា ជាភាសាអង់គ្លេស ឬខ្មែរ។" },
 
-  // The language switch in the header. L4 has no Khmer yet: it falls back to English.
+  // The language switch in the header. L4's Khmer: Gemini's draft, given by the student (2026-12-04).
   L1: { en: "EN + ខ្មែរ", km: "EN + ខ្មែរ" },
   L2: { en: "EN", km: "EN" },
   L3: { en: "ខ្មែរ", km: "ខ្មែរ" },
-  L4: { en: "Language", km: "" },
+  L4: { en: "Language", km: "ភាសា" },
 
   // The 404 page (UI/UX overhaul P4d, 2026-11-29). The Khmer is the student's (2026-11-29).
   NF1: { en: "This page is not in the archive", km: "ទំព័រនេះមិនមាននៅក្នុងបណ្ណសារទេ" },
   NF2: { en: "The link may be mistyped, or the page may have moved.", km: "អាសយដ្ឋានគេហទំព័រ(លីង)អាចត្រូវបានវាយខុស ឬទំព័រនេះអាចត្រូវបានផ្លាស់ប្តូរទីតាំង។" },
+
+  // Luxury mode (UI/UX overhaul Part 2, 2026-12-04). The Khmer is Gemini's draft, given by the student
+  // (../Week14/UX_UI_Part2.md/Luxury_mode_strings_khmer_GeminiTranslated.md).
+  LX1: { en: "LUXURY", km: "ប្រណីត" },
+  LX2: { en: "Luxury mode: moving paintings and effects", km: "មុខងារប្រណីត៖ គំនូរមានចលនា និងបែបផែនពិសេស" },
+  LX3: { en: "SKIP", km: "រំលង" },
+  LX4: { en: "PAUSE", km: "ផ្អាក" },
+  LX5: { en: "PLAY", km: "ចាក់" },
+  LX6: { en: "Pause the slideshow", km: "ផ្អាកការបញ្ចាំងស្លាយ" },
+  LX7: { en: "Play the slideshow", km: "ចាក់ការបញ្ចាំងស្លាយ" },
+  LX8: { en: "Previous painting", km: "គំនូរមុន" },
+  LX9: { en: "Next painting", km: "គំនូរបន្ទាប់" },
+  LX10: { en: "Painting {n}", km: "គំនូរទី {n}" },
+  LX11: { en: "WHOLE WHEEL", km: "កង់ទាំងមូល" },
+  LX12: { en: "RINGS ONLY", km: "រង្វង់ប៉ុណ្ណោះ" },
+  LX13: { en: "SLOW", km: "យឺត" },
+  LX14: { en: "FAST", km: "លឿន" },
+  LX15: { en: "Zodiac spin style", km: "របៀបបង្វិលរាសីចក្រ" },
+  LX16: { en: "Zodiac spin speed", km: "ល្បឿនបង្វិលរាសីចក្រ" },
 };

@@ -8,6 +8,7 @@ import "./globals.css";
 import NightSky from "../components/NightSky.js";
 import SiteHeader from "../components/SiteHeader.js";
 import { getLang } from "../utils/lang.js";
+import { getLux } from "../utils/lux.js";
 import { archive, t } from "../utils/strings.js";
 
 // Fonts come with Next.js (next/font/google): they are downloaded when the site
@@ -59,9 +60,13 @@ export default async function RootLayout({ children }) {
   // The page language follows the switch: Khmer only -> "km", otherwise "en"
   // (the Khmer parts of "both" carry their own lang="km").
   const lang = await getLang();
+  // Luxury mode (the "lux" cookie, off by default). When it is on, <body> gets
+  // class "lux", which the luxury looks in globals.css hang on.
+  const lux = await getLux();
   return (
     <html lang={lang === "km" ? "km" : "en"} className={fontVariables}>
       <body
+        className={lux ? "lux" : undefined}
         style={{
           margin: 0,
           backgroundColor: "var(--bg)",
@@ -71,7 +76,7 @@ export default async function RootLayout({ children }) {
         }}
       >
         <NightSky />
-        <SiteHeader lang={lang} />
+        <SiteHeader lang={lang} lux={lux} />
         {children}
       </body>
     </html>

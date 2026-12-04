@@ -52,6 +52,12 @@
   --nebula: rgba(70, 125, 235, 0.45); /* soft cobalt clouds in the near layer */
   --nebula-teal: rgba(45, 175, 195, 0.36); /* soft teal clouds in the near layer */
   --text-halo: rgba(7, 18, 43, 0.85); /* the soft dark glow behind text on the sky */
+
+  /* Luxury mode (UI/UX overhaul Part 2): the LUXURY switch in the header. */
+  --lux-track: rgba(242, 198, 95, 0.2); /* the switch's track, off */
+  --lux-track-on: rgba(242, 198, 95, 0.55); /* the track, on */
+  --lux-wash: rgba(242, 198, 95, 0.08); /* a faint gold fill on the pill, on */
+  --lux-glow: rgba(242, 198, 95, 0.8); /* the soft glow around the pill, on */
 }
 
 /* ---- The night sky (components/NightSky.js) ----
@@ -510,5 +516,80 @@ h2:lang(km) {
   .entry-row:hover,
   .entry-row:focus-within {
     transform: none;
+  }
+}
+
+/* ---- Luxury mode (UI/UX overhaul Part 2, 2026-12-04) ----
+   An opt-in mode: off by default, so the site above stays exactly as it is.
+   When it is on, the layout puts class "lux" on <body>; the later phases hang
+   their looks on body.lux.
+
+   The LUXURY switch (components/LuxurySwitch.js): a gold outlined pill with a
+   small track and knob. Off: the knob is grey, on the left. On: the knob
+   slides right and turns gold, the track fills, and the pill glows softly. */
+.lux-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 7px;
+  border: 1px solid var(--gold-edge);
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--text);
+  font: 700 13px var(--font-label);
+  letter-spacing: 1px;
+  text-shadow: none;
+  cursor: pointer;
+  transition: border-color 0.3s ease, background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.lux-switch:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 16px -6px var(--accent);
+}
+
+.lux-switch[aria-checked="true"] {
+  background-color: var(--lux-wash);
+  box-shadow: 0 0 18px -4px var(--lux-glow);
+}
+
+.lux-knob {
+  position: relative;
+  flex: none;
+  width: 30px;
+  height: 16px;
+  border-radius: 999px;
+  background-color: var(--lux-track);
+  transition: background-color 0.3s ease;
+}
+
+.lux-knob::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--muted);
+  transition: left 0.3s ease, background-color 0.3s ease;
+}
+
+.lux-switch[aria-checked="true"] .lux-knob {
+  background-color: var(--lux-track-on);
+}
+
+.lux-switch[aria-checked="true"] .lux-knob::after {
+  left: 16px;
+  background-color: var(--accent);
+}
+
+/* Reduced motion: the knob jumps instead of sliding. */
+@media (prefers-reduced-motion: reduce) {
+  .lux-switch,
+  .lux-knob,
+  .lux-knob::after {
+    transition: none;
   }
 }
