@@ -12,6 +12,11 @@
 > - `docs/final sprint/CHANGES13_HomepageFixes.md`: after the deadline, the new title, caption and source (EN + Gemini Khmer), and the three home-page boxes merged into one.
 > - Also: `README.md` (eight sections, a living document) and `docs/database.md` (the live database's definitions).
 
+## UX/UI PART 2, chat 2: start here (written 2026-12-04, 04:15)
+
+The first Part 2 chat passed 500k tokens. **Part 2 continues in a NEW chat: its handoff is `docs/UI-UX overhaul/OVERHAUL_NOTES_2.md` section 00, the opening message is in its section 5.** State: the luxury-mode prototype (`../Week14/UX_UI_Part2.md/Prototype/luxury.html`, outside the repo) is approved; next is building it into the real site (phase A). No repo code has changed in Part 2. The Q&A and the two replies were prepared in the Q&A chat (below).
+- **2026-12-04: chat 2 opened (orientation done, nothing built yet).** This is task 8 on the student's list (after Lab 13, the toggle, README + reflection, real entry data, UX/UI Part 1, the Part 2 prototype and testing, Q&A prep). Progress is logged in `OVERHAUL_NOTES_2.md` section 4; this file gets a line when a phase lands.
+
 ## Q&A PREP + LAST STRETCH chat: start here (written Thu 2026-12-03, 20:40)
 
 **Why this chat exists:** the UX/UI Part 2 chat is paused so the student can prepare for the Q&A and tidy up. The student will go back to the Part 2 chat afterwards (its state: `docs/UI-UX overhaul/OVERHAUL_NOTES_2.md` section 4, the latest rows first). **Do not touch the UX/UI Part 2 work in this chat** (the prototype lives outside the repo in `../Week14/UX_UI_Part2.md/Prototype/`; no repo code has changed for Part 2).

@@ -1,11 +1,33 @@
 # UI/UX OVERHAUL, PART 2 - living notes and handoff
 
-> **STATUS (2026-11-29): Part 1 is FINISHED. Part 2 starts in a NEW chat, with discussion first.**
+> **STATUS (2026-12-04, 04:15): Part 2 is IN PROGRESS. The first Part 2 chat got too long (500k+ tokens); continue in a NEW chat from section 00 below.**
+
+## 00. Part 2, chat 2: START HERE (written 2026-12-04)
+
+**Read, in order:** `AGENTS.md` (last section = the final-sprint amendment), this section, section 6 (the build plan, now APPROVED), then section 4 (progress log; the newest rows are at the TOP of the table, 2026-11-30 to 2026-12-04, and hold every detail). `git status` and `git log --oneline -5`.
+
+**Where things stand:**
+- **Nothing in the repo's code has changed in Part 2.** All the work so far is a throwaway prototype OUTSIDE the repo: `../Week14/UX_UI_Part2.md/Prototype/`. The reference page is **`luxury.html`** (the student approved it). Older pages there (`index.html` A/B/C, `home-arch.html` D, `home-river.html` E) are history.
+- Git: `experiment`, 12 commits ahead of `main`; the student merges only after Part 2 (the live site still shows the pre-Part-1 look). The Q&A (Fri Dec 4) and the two replies were prepared in a separate chat.
+- **What `luxury.html` does (all approved by the student):** a LUXURY switch in the header (default OFF = today's site, unchanged). ON: the 4 s gate intro plays once (skippable); the home banner becomes **16:9** (`max(340px, 56.25vw)`, no caps, so every zoom keeps the composition) with a slideshow of three living paintings (the animated hero `hero_loop.mp4`, the river's moon `moon_band.mp4` with a CSS glow, Inspiration 7 `insp7_loop.mp4`), faint arrows, dots under the title, 60 s auto-advance with PAUSE / PLAY; the title is pulled up by 15% of the banner (`max(110px, 8.4vw)`, softer shading); the **river glides** behind the page from the banner's 70% fade line down (one continuous picture with the moon slide, a navy `.river-cover` that fades out only on the moon slide), shimmer + glints masked to the river (`river-mask.js`), 1440 or 3K video by screen width; **Browse** gets the **spinning zodiac** banner (layers `zodiac_*.webp`, cut on the painted ring lines); **Login**: the night-gate still behind the form, and LOG IN fades the form and turns the still into the gate clip, then goes home.
+- **The student's latest choices (2026-12-04):** zodiac = the **TALL** banner; **visitors choose with two small toggles** by the banner (student, 2026-12-04, 04:30): spin style WHOLE WHEEL / RINGS ONLY and speed SLOW (180 s) / FAST (60 s), remembered in localStorage, hidden under reduced motion (details in `../Week14/UX_UI_Part2.md/Step3_BuildPlan.md`; strings LX11-LX16). The login gate transition: approved. The **arch** stays parked. **The Week 12 prompt will probably be skipped** (the student: "we have come so far already"); ask before spending time on it.
+- **Answers to the plan's four questions (2026-12-04):** (1) media anywhere as long as it is organised -> `public/lux/` (subfolders if useful); (2) cookie: yes; (3) the Khmer: the student asked for a file -> `../Week14/UX_UI_Part2.md/LuxuryMode_Strings_ForKhmer.md` (LX1-LX16, and the old L4), waiting for the student's Khmer; (4) reduced motion = still pictures, no movement or intro: yes.
+- **Next:** build luxury mode into the real site, phase A first (section 6; the plan is also saved as `../Week14/UX_UI_Part2.md/Step3_BuildPlan.md`). Add the zodiac (Browse AND Contribute, tall, luxury only) and the login / sign-up gate clip (play only AFTER a successful login or sign-up, then redirect) to the phases. Shrink `zodiac_base.webp` (1.4 MB, 2752 px) for the web. Every new string through `gen_strings.js` with the student's Khmer.
+
+**Tools and methods used (the scratchpad may be wiped between chats or by a restart; recreate if needed):**
+- ffmpeg: a scratch venv with `imageio-ffmpeg` (`python -m venv ffvenv`, `pip install imageio-ffmpeg`). A restart once removed the exe; reinstalling fixed it.
+- Real-ESRGAN: the portable `realesrgan-ncnn-vulkan-20220424-windows.zip` from the official GitHub release; `-g 1` = the NVIDIA MX450 (GPU 0 is the AMD iGPU). The student wants **PNG (lossless) frames** for any upscale. C: has little free space (~14 GB after a restart): check before big jobs.
+- Checking pages: headless Edge driven over the DevTools protocol with Node's built-in WebSocket (`--remote-debugging-port`, `Emulation.setDeviceMetricsOverride`; zoom Z on a 1536x730 laptop = a CSS viewport of 1536/Z x 730/Z with `deviceScaleFactor` Z). Measure positions with `getBoundingClientRect`, then screenshot.
+- Never a second dev server while the student's runs on 3000 (port check first); a throwaway one on 3100, stopped and `.next` deleted afterwards.
+
+**How the student likes to work (unchanged):** discussion first, options with a recommendation, "I direct the look, you cook it", short answers, exact numbered test steps with pass / fail, the student commits, changelogs written directly (`CHANGES13.5_<Name>.md`), motion kept gentle (mouse parallax made the student dizzy; it is out).
+
+> **(History) STATUS (2026-11-29): Part 1 is FINISHED. Part 2 starts in a NEW chat, with discussion first.**
 > - Part 1 (the Week 8 continuation) is done, student-tested and committed: `OVERHAUL_NOTES.md` section 12, changelogs `CHANGES13.5_*.md` in this folder.
 > - **The student's own words (2026-11-29):** the Part 2 list is "barebone" because they "kind of scrambled stuff together" and had no time to plan it. **The new chat is for ideation and planning first:** talk it through, ask, suggest, shape it into a plan with the student. **No code until the student agrees on a plan.**
 > - This file is Part 2's living note. Keep it up to date as Part 2 moves (the student's ideas, decisions, the plan, progress).
 
-## 0. Part 2 chat: start here
+## 0. Part 2 chat 1: start here (HISTORY, written 2026-11-29; superseded by section 00)
 
 **Read first:** `AGENTS.md` (its last section, the final-sprint amendment, is the current rule), then this file, then `OVERHAUL_NOTES.md` section 12 ("PROGRESS") for what Part 1 built. `docs/FINAL_SPRINT_NOTES.md` holds the rest of the project's state. Check `git status` and `git log --oneline -5`.
 
@@ -92,7 +114,7 @@ When answering it:
 - The moodboard: `../Week8/UX_UI_Overhaul/inspiration/` (10 images). Inspiration4 has round medallions that are Chinese characters (keep characters out of generated art). Inspiration9 has fine gold line work.
 - Gemini image briefs and the workflow that worked: `GEMINI_BRIEFS.md` (this folder) and `OVERHAUL_NOTES.md` section 11 "Facts".
 
-## 6. Luxury mode: build plan for the real site (PROPOSED 2026-12-04, waiting for the student's OK)
+## 6. Luxury mode: build plan for the real site (APPROVED 2026-12-04; the four questions answered, see section 00)
 
 The prototype `../Week14/UX_UI_Part2.md/Prototype/luxury.html` is the reference (student-approved 2026-12-04). Default site unchanged; luxury mode is opt-in.
 One phase = one commit, the student tests and commits each.
@@ -113,6 +135,8 @@ One phase = one commit, the student tests and commits each.
 |---|---|
 | 2026-11-27 | Note created and parked: the wish list and the Week 12 prompt saved, nothing planned. |
 | 2026-11-29 | Part 1 finished. This note became Part 2's handoff (section 0, the links in section 1). The student will discuss and plan Part 2 in a new chat. |
+| 2026-12-04 (chat 2) | **Part 2 chat 2 opened: orientation only, nothing built.** Checked: `experiment` 12 commits ahead of `main`, only the two notes files uncommitted, no dev server on port 3000. `LuxuryMode_Strings_ForKhmer.md` is still empty (no Khmer yet; `t()` falls back to English, so phase A can be built first and the Khmer added later). Next: a short plan for phase A, for the student's OK. |
+| 2026-12-04 (04:15) | **Student's verdict:** the zodiac spin is "better than Gemini Flow"; likes the **TALL** banner, **180 s and 60 s**, and having **both** spin styles; the login gate transition is "really good". **The plan's four questions answered:** media organised (-> `public/lux/`), cookie yes, Khmer -> a new file `../Week14/UX_UI_Part2.md/LuxuryMode_Strings_ForKhmer.md` (LX1-LX10 + optional LX11-LX12 + L4, with a Gemini prompt; no Khmer typed by the AI), reduced motion = stills yes. The Week 12 prompt will probably be skipped. **The chat passed 500k tokens: Part 2 continues in a NEW chat from section 00** (written now, with the opening message in section 5). |
 | 2026-12-04 | **Title fix ACCEPTED** ("adaptable at every zoom"). **Step 3 plan saved** to `../Week14/UX_UI_Part2.md/Step3_BuildPlan.md` (copy of section 6) and **paused for a detour** (the student's plan file, last section): (1) in luxury mode, the **spinning zodiac** on the Browse and Contribute banners instead of more Flow video; (2) on **login / sign-up**, the form fades and the gate still turns into the 4 s gate clip; (3) the arch is still parked. **Zodiac BUILT (prototype):** wheel centre measured at (1376, 766) in the 2752x1536 picture, gold ring lines at radii 429, 685, 747 px (747 = the largest circle inside the picture; the outer constellation ring is cut off by the frame, so it stays still). Layers cut by script on those lines with a 1.5 px soft edge: `zodiac_base.webp` (1.4 MB, to shrink for the site), `zodiac_ring_inner` (292-429, characters), `zodiac_ring_mid` (429-685, animals), `zodiac_ring_outer` (685-747, characters). The animals are drawn upright, so two modes to compare: WHOLE WHEEL (all three turn together; animals go round and tilt) and RINGS ONLY (the two character rings turn opposite ways, animals stay upright); the moon stays still with a soft pulse. Speed 180 s per turn (60 s / 20 s test buttons); slim (today's 22vw strip) or tall (40vw) banner. **Login gate BUILT (prototype):** in luxury mode, LOG IN fades the form (0.6 s), stops the slow zoom and eases the still back to full size, then swaps in the clip (its first frame = the still) with the same shading, which lifts as you pass through; SKIP; then the home view. Not in normal mode or under reduced motion. On the real site it must play only AFTER a successful login, then redirect. AI check (CDP, 1536x730): all variants render, close-ups show no seam at the ring edges mid-turn, the login sequence runs and lands on home, no console errors. |
 | 2026-12-04 | **Title fix TRIED (the student will compare):** luxury mode only, `.hero .title` pulled up by `max(110px, 8.4vw)` (= 15% of the 16:9 banner) instead of up to 230 px, and a softer start to its shading (`rgba(7,18,43,0.5)` at 45%, `--scrim` at 78%). Measured (CDP): the title covers 15% of the banner at 100% and at 50% zoom (32% on a 390 px phone, the 110 px minimum); the moon-to-river continuity still matches exactly; the info box stays below the title; no console errors. Screenshot at 100%: Inspiration 7's lower lantern now shows whole. Trade-off explained to the student: the title sits a little lower on the painting. |
 | 2026-12-04 | **Student: the navy cover FIXES the overlap at every zoom level** ("genuinely impressed"). Only leftover: at 100% to 50% zoom the bottom of Inspiration 7 (the lower lantern) looks slightly cut, less and less as the zoom goes down. Cause (AI): not the video (the banner is 16:9 at every zoom) but the TITLE block, which is pulled up over the banner by `clamp(110px, 16vw, 230px)` with a dark scrim; its 230 px cap covers ~27% of an 864 px banner at 100% but ~13% at 50% and ~7% at 25%. Possible low-risk fix (CSS on the title only, luxury mode only; the river maths re-measures the hero by itself): a pull-up proportional to the banner and/or a lighter scrim. Offered; the student's call. |
@@ -142,6 +166,22 @@ One phase = one commit, the student tests and commits each.
 | 2026-11-30 | Part 2 chat opened: orientation only, nothing started. The student's own sorting of the list is in `../Week14/UX_UI_Part2.md/UXUI_Part2_Plan.md` (linked in section 1). Git still `experiment`, clean, 11 commits ahead of `main`. |
 
 ## 5. Opening message for the new chat
+
+**For Part 2, chat 2 (written 2026-12-04):**
+```
+Continuing Part 2 of the UI/UX overhaul of my Khmer Living Archive (the first Part 2 chat got too long).
+Read, in order: AGENTS.md (its last section is the final-sprint amendment), then
+docs/UI-UX overhaul/OVERHAUL_NOTES_2.md section 00 "START HERE" FIRST, then section 6 (the approved build plan),
+then the newest rows of section 4. Check `git status` and `git log --oneline -5`.
+The approved prototype is ../Week14/UX_UI_Part2.md/Prototype/luxury.html (outside the repo).
+Next: build luxury mode into the real site, starting with phase A, after a short plan for that phase.
+My Khmer for the new strings is in ../Week14/UX_UI_Part2.md/LuxuryMode_Strings_ForKhmer.md (when I've filled it in).
+Working agreement: short answers, options with a recommendation, I direct the look and you cook it, small steps,
+exact test steps, I commit myself, never a second dev server while mine runs on port 3000, new strings through
+gen_strings.js with Khmer from me, libraries one at a time with my OK, write changelogs directly.
+```
+
+**For Part 2, chat 1 (history, 2026-11-29):**
 
 ```
 Starting Part 2 of the UI/UX overhaul of my Khmer Living Archive. Part 1 (the Week 8 continuation) is finished.
