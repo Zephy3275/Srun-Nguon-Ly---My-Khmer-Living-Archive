@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { t } from "../utils/strings.js";
+import { BAND, MOON, MOON_AT, pictureLayout } from "../utils/luxPicture.js";
 
 // The home page's top section in LUXURY mode (HeroBanner uses it only when the
 // "lux" cookie is on; otherwise the page keeps its one still painting).
@@ -29,14 +30,9 @@ const SLIDES = [
 ];
 const EVERY = 60000; // one painting a minute
 
-// The moon painting is the top 45% (BAND) of a tall 9:16 picture. Measured on
-// that picture: the moon's centre is 50.7% across and 19% down, and its radius
-// is 17.5% of the width. The moon is placed 45% down the banner (MOON_AT). The
-// picture is made wide enough to cover the whole banner, and slid sideways so
-// the moon is centred without leaving a gap at either side.
-const MOON = { x: 0.507, y: 0.19, r: 0.175 };
-const MOON_AT = 0.45;
-const BAND = 0.45;
+// The moon painting is the top 45% (BAND) of the tall river picture; its size
+// and place come from pictureLayout(), the same maths the river background
+// uses, so the moon flows straight into the river (utils/luxPicture.js).
 
 // localStorage can be blocked (private windows, strict settings): then the
 // choices are simply not remembered.
@@ -106,18 +102,15 @@ export default function HeroSlideshow({ lang, children }) {
     return () => clearInterval(timer);
   }, [autoOn, reduce, current]);
 
-  // Place the moon painting and its glow whenever the banner changes size.
+  // Place the moon painting and its glow whenever the banner or the window
+  // changes size (the window's height counts too: the river below must fill it).
   useEffect(() => {
     const frame = frameRef.current;
     const video = videoRefs.current[SLIDES.findIndex((s) => s.moon)];
     const glow = glowRef.current;
     function place() {
-      const fw = frame.clientWidth;
       const fh = frame.clientHeight;
-      const w = Math.max(fw, ((fh * MOON_AT) / MOON.y) * (9 / 16), ((fh * (1 - MOON_AT)) / (BAND - MOON.y)) * (9 / 16));
-      const h = (w * 16) / 9;
-      const left = Math.min(0, Math.max(fw - w, fw / 2 - MOON.x * w));
-      const top = fh * MOON_AT - MOON.y * h;
+      const { w, h, left, top } = pictureLayout(frame.clientWidth, fh, window.innerHeight);
       Object.assign(video.style, { width: `${w}px`, height: `${BAND * h}px`, left: `${left}px`, top: `${top}px` });
       const size = MOON.r * w * 3.2;
       Object.assign(glow.style, {
@@ -130,7 +123,11 @@ export default function HeroSlideshow({ lang, children }) {
     place();
     const observer = new ResizeObserver(place);
     observer.observe(frame);
-    return () => observer.disconnect();
+    window.addEventListener("resize", place);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", place);
+    };
   }, []);
 
   function show(i) {

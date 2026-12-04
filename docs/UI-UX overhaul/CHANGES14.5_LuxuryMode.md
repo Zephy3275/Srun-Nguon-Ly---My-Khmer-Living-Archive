@@ -72,3 +72,45 @@ Nothing in phase A loads these files yet. The largest is 8 MB, far under GitHub'
 **Student test: PASSED (2026-12-04, localhost):** everything works as intended, switching luxury off goes back to normal, it adapts at every zoom, and the paintings show as in the prototype.
 
 **Change after the test (the student, 2026-12-04):** the one PAUSE / PLAY button, whose word flipped when clicked, was confusing. It is now **two buttons side by side, PLAY | PAUSE**, like the language switch. The chosen one is lit (`aria-pressed`, gold letters on `--lux-track`), and each is read aloud as LX7 / LX6. No new strings. AI check (CDP, 1280x800, both and Khmer modes): PLAY is lit by default; clicking PAUSE lights PAUSE and saves `lux-auto = 0`; Khmer shows ចាក់ | ផ្អាក; no console errors. Close-up screenshots look right.
+
+## Phase C: the river background (2026-12-04)
+
+**What a visitor sees (luxury mode, home page only; with it off the home page is unchanged):**
+- Everything below the banner scrolls over the living river painting (the looped, upscaled Gemini Flow video).
+- The river starts where the banner begins to fade, and **continues the moon painting exactly** (one picture, no seam, no repeat). With the hero or Inspiration 7 on screen, a navy cover hides the river behind the banner, so those two fade into navy as before. The cover fades away (1.2 s) only while the moon is showing.
+- The river is pinned to the window and **glides**: as the page scrolls, the picture slides from the top of the river down to the dancers and the bonfire at the footer. On a phone the picture is about as tall as the screen, so it barely glides; it just fills the screen.
+- A light sheen flows down the water, and 26 small glints flash on it, both kept to the river's shape by the mask.
+- Over the river, the CURATED BY box, "What is a mooncake?" and the entry cards become see-through glass with a gold edge (as in the prototype).
+- **Two readability fixes, found in the AI check (not in the prototype, which had sample text):** the entry count ("entries in the archive: 10") and the footer sentence sat straight on the bright water and the bonfire and could hardly be read. In luxury mode each now sits on the same glass (a small pill for the count, a glass strip for the footer).
+- **Reduced motion (the student agreed):** no video, sheen, glints or glide. The river's still picture stays in place behind the page, and the cover changes at once.
+
+**How it works:**
+- `utils/luxPicture.js` (new): `pictureLayout(bannerWidth, bannerHeight, windowHeight)`, the prototype's maths in one place. It gives the picture's width, height and left edge, the moon video's top, and `cut` (where the river begins). Both `HeroSlideshow` (the moon painting) and `RiverBackground` call it with the same numbers, so they always agree without talking to each other. The picture is wide enough that the moon covers the banner AND the river below the cut fills a whole window.
+- `components/RiverBackground.js` (new, client): the zone around the home page's `<main>`.
+  - It pulls the zone up to the banner's 70% line and pushes its content down by the same amount, so nothing on the page moves.
+  - It sets the cover's height and fade, and moves the picture on scroll (at most once per screen refresh). It re-measures when the banner, the content or the window changes size.
+  - The video waits 0.8 s, so the banner's own video loads first. A screen wider than 800 px whose real pixel width is over 1440 gets `river_3k.mp4`; everything else, every phone included, gets `river_1440.mp4`.
+  - It finds the banner by its class names (`.lux-hero`, `.lux-hero-frame`).
+- `components/HeroSlideshow.js`: the moon placement now uses `pictureLayout()`, and also re-places on a window resize (the window's height now counts).
+- `app/page.js`: in luxury mode `<main>` is wrapped in `<RiverBackground>`; glass styles for the info box (`cardLux`), the count (`countLux`) and the footer (`footerLux`). `components/ContextAbout.js`: a `lux` prop and its glass style (`sectionLux`).
+- `app/globals.css`: four colour tokens (`--river-sheen`, `--river-sheen-cool`, `--glint-core`, `--glint-halo`) and the "Luxury river background" section. The layers: banner `z-index` 2 > content 1 > river 0 > night sky -1. Entry cards turn to glass only inside the river zone (`.lux-river-content .entry-card`), so /browse keeps its cards. The reduced-motion block covers the river.
+
+**AI check (2026-12-04):** throwaway `next dev -p 3100`, stopped afterwards, `.next` deleted; port 3000 was free. Headless Edge was driven over DevTools: cookies set, size, zoom and reduced motion emulated, positions measured.
+- **Continuity:** at the banner's 70% line the moon video and the river show the same point of the picture, at the same width and left edge:
+
+  | Size | Moon video | River |
+  |---|---|---|
+  | 1536x730 | 0.2691 | 0.269 |
+  | 67% and 33% zoom | 0.2691 | 0.2691 |
+  | 1920x950 (Khmer) | 0.2691 | 0.269 |
+  | 390x844 phone | 0.2609 | 0.2607 |
+
+- **Nothing moved:** the content starts exactly at the banner's bottom in every case (0 px difference).
+- **The glide:** at the end of the page the river's bottom edge meets the window's bottom edge (0 px) at 1536x730. The river fills the window at every scroll position checked.
+- **The cover:** opacity 1 on the hero slide, 0 on the moon. At 33% zoom it only fades once it scrolls into view (the browser skips off-screen fades); after an arrow round trip it is 0.
+- **Video choice:** 3K at 1536 and 1920 wide, 1440 on the phone. With reduced motion there is no video, no sheen, and no glide at the bottom of the page.
+- No sideways scroll anywhere, no console errors or warnings, and a clean server log.
+- **Screenshots:** the moon flowing into the river behind the title; the glass boxes and cards over the river; the bonfire behind the last card; the count pill and the footer strip readable (after the fix).
+- **Not checked by the AI:** smoothness of the glide on the student's laptop (3K video + glass blur is the heaviest part of the site; if it stutters, the first thing to try is the 1440 video everywhere), and a real phone.
+
+**Student test:** skipped by the student's choice (the AI check above stands in for it).

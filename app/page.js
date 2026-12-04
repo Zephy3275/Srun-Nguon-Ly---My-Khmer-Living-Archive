@@ -4,6 +4,7 @@ import HeroBanner from "../components/HeroBanner.js";
 import LatticeStrip from "../components/LatticeStrip.js";
 import MooncakeEmblem from "../components/MooncakeEmblem.js";
 import MoonPhases from "../components/MoonPhases.js";
+import RiverBackground from "../components/RiverBackground.js";
 import { createClient } from "../utils/supabase/server.js";
 import { getLang } from "../utils/lang.js";
 import { getLux } from "../utils/lux.js";
@@ -56,6 +57,13 @@ const styles = {
     flexWrap: "wrap",
     gap: "12px 48px",
   },
+  // LUXURY mode: the box turns to see-through glass with a gold edge, so the
+  // river behind the page shows through it (like the glass form panels).
+  cardLux: {
+    backgroundColor: "var(--panel)",
+    border: "1px solid var(--gold-line)",
+    backdropFilter: "blur(6px)",
+  },
   cardSource: {
     marginTop: 14,
     paddingTop: 14,
@@ -77,6 +85,16 @@ const styles = {
     color: "var(--accent)",
     marginTop: 24,
   },
+  // LUXURY mode: the count sits straight on the bright river, so it gets a
+  // small glass pill to stay readable.
+  countLux: {
+    display: "inline-block",
+    padding: "6px 14px",
+    backgroundColor: "var(--panel)",
+    border: "1px solid var(--gold-line)",
+    borderRadius: 999,
+    backdropFilter: "blur(6px)",
+  },
   notice: {
     marginTop: 24,
     padding: 24,
@@ -96,6 +114,16 @@ const styles = {
     fontSize: 13,
     color: "var(--faint)",
   },
+  // LUXURY mode: the footer sits on the brightest part of the river (the
+  // bonfire), so it gets the same see-through glass as the boxes above.
+  footerLux: {
+    padding: "12px 18px",
+    color: "var(--muted)",
+    backgroundColor: "var(--panel)",
+    border: "1px solid var(--gold-line)",
+    borderRadius: 12,
+    backdropFilter: "blur(6px)",
+  },
 };
 
 export default async function Home() {
@@ -111,19 +139,15 @@ export default async function Home() {
     .order("created_at", { ascending: false });
   const entries = data ?? [];
   const lang = await getLang();
-  const lux = await getLux(); // LUXURY mode: the hero becomes a slideshow
+  // LUXURY mode: the hero becomes a slideshow, and everything below it scrolls
+  // over the living river (RiverBackground).
+  const lux = await getLux();
 
-  return (
-    <>
-      <HeroBanner lux={lux} lang={lang}>
-        <p style={styles.kicker}>{t(lang, "H1")}</p>
-        <h1 style={styles.title}>{archive(lang, "name")}</h1>
-        <p style={styles.description}>{archive(lang, "description")}</p>
-      </HeroBanner>
+  const content = (
       <main style={styles.wrap}>
         <MoonPhases />
 
-        <div style={styles.card}>
+        <div style={lux ? { ...styles.card, ...styles.cardLux } : styles.card}>
           <div style={styles.cardRow}>
             <div>
               <p style={styles.cardLabel}>{t(lang, "HM1")}</p>
@@ -140,7 +164,7 @@ export default async function Home() {
           </div>
         </div>
 
-        <ContextAbout lang={lang} />
+        <ContextAbout lang={lang} lux={lux} />
 
         <LatticeStrip style={{ marginTop: 56 }} />
 
@@ -150,18 +174,28 @@ export default async function Home() {
           <p style={styles.notice}>{t(lang, "HM5")}</p>
         ) : (
           <>
-            <p style={styles.count}>{t(lang, "HM3", { count: entries.length })}</p>
+            <p style={lux ? { ...styles.count, ...styles.countLux } : styles.count}>{t(lang, "HM3", { count: entries.length })}</p>
 
             <EntryList entries={entries} lang={lang} />
           </>
         )}
 
         <LatticeStrip style={{ marginTop: 64 }} />
-        <footer style={styles.footer}>
+        <footer style={lux ? { ...styles.footer, ...styles.footerLux } : styles.footer}>
           <MooncakeEmblem size={32} />
           <span>{t(lang, "HM6")}</span>
         </footer>
       </main>
+  );
+
+  return (
+    <>
+      <HeroBanner lux={lux} lang={lang}>
+        <p style={styles.kicker}>{t(lang, "H1")}</p>
+        <h1 style={styles.title}>{archive(lang, "name")}</h1>
+        <p style={styles.description}>{archive(lang, "description")}</p>
+      </HeroBanner>
+      {lux ? <RiverBackground>{content}</RiverBackground> : content}
     </>
   );
 }

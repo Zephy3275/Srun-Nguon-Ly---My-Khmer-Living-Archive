@@ -4,6 +4,8 @@ import { t } from "../utils/strings.js";
 // wide screen; on a phone the two wrap, picture on top, text below.
 // The picture (public/about-mooncake.webp) is an illustration made with Gemini,
 // not one of the archive's entries; it holds no text, so its alt is empty.
+// In LUXURY mode (`lux`) the box is see-through glass with a gold edge, so the
+// river behind the home page shows through it.
 const styles = {
   section: {
     marginTop: 48,
@@ -15,6 +17,11 @@ const styles = {
     flexWrap: "wrap",
     alignItems: "flex-start",
     gap: "28px 40px",
+  },
+  sectionLux: {
+    backgroundColor: "var(--panel)",
+    border: "1px solid var(--gold-line)",
+    backdropFilter: "blur(6px)",
   },
   // The arch: the top corners are rounded to a half circle (the moon gate),
   // the bottom corners only slightly. A gold line, a small gap, then a second
@@ -84,9 +91,9 @@ const points = [
   ["AB10", "AB11"],
 ];
 
-export default function ContextAbout({ lang }) {
+export default function ContextAbout({ lang, lux }) {
   return (
-    <section style={styles.section}>
+    <section style={lux ? { ...styles.section, ...styles.sectionLux } : styles.section}>
       <div style={styles.arch}>
         <img
           src="/about-mooncake.webp"

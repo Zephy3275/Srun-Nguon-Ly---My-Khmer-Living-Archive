@@ -64,6 +64,11 @@
   --moon-glow-core: rgba(255, 238, 175, 0.5); /* the breathing glow on the moon painting */
   --moon-glow-mid: rgba(255, 226, 140, 0.28);
   --moon-glow-edge: rgba(255, 210, 120, 0.1);
+  /* The luxury river background. */
+  --river-sheen: rgba(255, 250, 228, 0.55); /* the warm band of light flowing down the water */
+  --river-sheen-cool: rgba(200, 235, 255, 0.4); /* the cooler, slower band */
+  --glint-core: #ffffff; /* a glint's bright centre */
+  --glint-halo: rgba(255, 250, 220, 0.7); /* and its soft edge */
 }
 
 /* ---- The night sky (components/NightSky.js) ----
@@ -781,6 +786,150 @@ h2:lang(km) {
   color: var(--accent);
 }
 
+/* ---- Luxury river background (components/RiverBackground.js, home page) ----
+   The banner sits above the river (z-index 2), so its fading edge reveals the
+   river underneath; the river layer (0) sits above the night sky (-1) and
+   under the page content (1). */
+.lux-hero {
+  position: relative;
+  z-index: 2;
+}
+
+.lux-river-zone {
+  position: relative;
+}
+
+/* A window-sized layer pinned to the top of the window while the zone scrolls
+   by (sticky); the negative margin keeps it from pushing the content down. */
+.lux-river-bg {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  height: 100vh;
+  margin-bottom: -100vh;
+  overflow: hidden;
+}
+
+/* The whole picture, slid into place by the script (the glide). */
+.lux-river-glide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.lux-river-stage {
+  position: relative;
+  aspect-ratio: 9 / 16;
+}
+
+.lux-river-stage > * {
+  position: absolute;
+  inset: 0;
+}
+
+.lux-river-stage video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The sheen: two bands of light flowing down the water at different speeds
+   (7s and 11s; each moves exactly one band, so the loop has no jump), added on
+   top of the painting (screen blend) and kept to the river by the mask. */
+.lux-river-sheen {
+  overflow: hidden;
+  mix-blend-mode: screen;
+  -webkit-mask: url("/lux/river/river_mask.png") 0 0 / 100% 100% no-repeat;
+  mask: url("/lux/river/river_mask.png") 0 0 / 100% 100% no-repeat;
+}
+
+.lux-river-sheen::before,
+.lux-river-sheen::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -100%;
+  height: 200%;
+}
+
+.lux-river-sheen::before {
+  background: repeating-linear-gradient(180deg, transparent 0%, transparent 6%, var(--river-sheen) 9%, transparent 12.5%);
+  animation: river-flow-a 7s linear infinite;
+}
+
+.lux-river-sheen::after {
+  background: repeating-linear-gradient(180deg, transparent 0%, transparent 10%, var(--river-sheen-cool) 14%, transparent 20%);
+  animation: river-flow-b 11s linear infinite;
+}
+
+@keyframes river-flow-a {
+  to {
+    transform: translateY(12.5%);
+  }
+}
+
+@keyframes river-flow-b {
+  to {
+    transform: translateY(20%);
+  }
+}
+
+/* Glints: small stars of light that flash now and then on the water. */
+.lux-river-glint {
+  position: absolute;
+  width: 1.6%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  opacity: 0;
+  background: radial-gradient(circle, var(--glint-core) 0 18%, var(--glint-halo) 32%, transparent 68%);
+  animation: river-glint var(--d) ease-in-out var(--delay) infinite;
+}
+
+@keyframes river-glint {
+  0%,
+  72%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  82% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+/* The navy cover over the part of the river behind the banner (its height and
+   fade are set by the script); it fades away while the moon painting shows. */
+.lux-river-cover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 0;
+  pointer-events: none;
+  transition: opacity 1.2s ease;
+}
+
+body.moon-on .lux-river-cover {
+  opacity: 0;
+}
+
+.lux-river-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Over the river the entry cards turn to see-through glass with a gold edge
+   (the hover still lifts them and brightens the edge). */
+.lux-river-content .entry-card {
+  background-color: var(--panel);
+  border-color: var(--gold-line);
+  backdrop-filter: blur(6px);
+}
+
 /* Reduced motion: the switch's knob jumps instead of sliding; the paintings
    change at once (no crossfade) and the moon glow stands still. (The videos
    themselves are not loaded at all then: HeroSlideshow shows their stills.) */
@@ -796,5 +945,16 @@ h2:lang(km) {
 
   .lux-moon-glow {
     animation: none;
+  }
+
+  /* The river: its still picture only (no sheen or glints; no glide, see
+     RiverBackground), and the cover changes at once. */
+  .lux-river-sheen,
+  .lux-river-glint {
+    display: none;
+  }
+
+  .lux-river-cover {
+    transition: none;
   }
 }
